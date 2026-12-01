@@ -1,0 +1,339 @@
+<title>Sun-Reign Website Mockup</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky 2-tier header, photo-less hero drawn in SVG, white/grey alternating bands, navy footer */
+:root{
+  --bg:#FFFFFF; --bg2:#F8FAFC; --navy:#0A192F; --navy2:#0F2942; --red:#E11D48; --red-d:#BE123C;
+  --fg:#0F172A; --muted:#475569; --line:#E2E8F0; --card:#FFFFFF; --onnavy:#FFFFFF; --onnavy-m:#B6C4D8;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI','Noto Sans SC','Noto Sans TC',sans-serif;
+  --head:'Space Grotesk','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1220;--bg2:#0F1A2E;--fg:#E8EEF7;--muted:#A8B5C9;--line:#223454;--card:#122039;--red:#FB4B6F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1220;--bg2:#0F1A2E;--fg:#E8EEF7;--muted:#A8B5C9;--line:#223454;--card:#122039;--red:#FB4B6F;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+.sec-title{font-size:clamp(26px,4vw,38px);margin-bottom:12px}
+.sec-sub{color:var(--muted);max-width:62ch;margin:0 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:600 15px var(--font);padding:13px 22px;border-radius:4px;transition:.2s}
+.btn-red{background:#E11D48;color:#fff}.btn-red:hover{background:#BE123C;transform:translateY(-1px)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid #fff}.btn-line:hover{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+
+/* header */
+.topbar{background:var(--navy);color:var(--onnavy-m);font-size:13px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.topbar b{color:#fff;font-weight:600}
+.topbar .l{display:flex;gap:20px;flex-wrap:wrap}
+.lang{display:flex;gap:2px}
+.lang button{background:none;border:1px solid transparent;color:var(--onnavy-m);font:600 12px var(--font);padding:3px 8px;border-radius:3px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+header.main{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+nav{display:flex;gap:26px;font-weight:500;font-size:15px}
+nav a{padding:6px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--red)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;font-size:22px;letter-spacing:.06em;color:var(--navy)}
+.logo .r{color:#E11D48}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header .logo{color:#fff}}
+:root[data-theme="dark"] header .logo{color:#fff}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--fg);border-radius:4px;padding:8px 10px;cursor:pointer}
+@media(max-width:960px){nav{display:none;position:absolute;left:0;right:0;top:72px;background:var(--bg);flex-direction:column;padding:16px;border-bottom:1px solid var(--line)}nav.open{display:flex}.burger{display:block}header.main .btn{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(105deg,#0A192F 0%,#0F2942 55%,#16406b 100%);color:#fff;position:relative;overflow:hidden;padding-block:88px 0}
+.hero svg.scene{position:absolute;right:0;bottom:0;width:62%;max-width:820px;height:auto;opacity:.9}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(34px,5.6vw,60px);max-width:16ch}
+.hero h1 em{font-style:normal;color:#FF5A7A}
+.hero p{max-width:54ch;color:#D3DDEC;font-size:18px;margin:20px 0 32px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.pnote{font-size:11px;color:#8FA4C2;margin-top:14px}
+.quick{margin-top:64px;transform:translateY(50%);background:var(--card);color:var(--fg);border-radius:8px;box-shadow:0 18px 50px rgba(10,25,47,.28);padding:16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-top:3px solid var(--red)}
+.quick .lbl{font-weight:700;font-size:14px;margin-right:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.seg button{border:1px solid var(--line);background:var(--bg2);color:var(--fg);padding:10px 18px;border-radius:4px;font:600 14px var(--font);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.after-hero{height:56px}
+
+/* metrics */
+.metrics{padding-block:56px;background:var(--bg)}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.mgrid div{padding:12px 24px;border-left:1px solid var(--line)}.mgrid div:first-child{border-left:0}
+.mgrid .n{font:700 clamp(32px,4.5vw,48px) var(--head);color:var(--navy);font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mgrid .n{color:#fff}}
+:root[data-theme="dark"] .mgrid .n{color:#fff}
+.mgrid .n i{font-style:normal;color:var(--red)}
+.mgrid span{color:var(--muted);font-size:14px}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr 1fr}.mgrid div:nth-child(3){border-left:0}}
+
+/* services */
+.bg2{background:var(--bg2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;transition:.2s;position:relative;min-width:0}
+.card:hover{border-color:var(--red);transform:translateY(-3px);box-shadow:0 12px 30px rgba(10,25,47,.12)}
+.ico{width:48px;height:48px;border-radius:6px;background:var(--navy);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:19px;margin-bottom:4px}
+.card .en{font-size:12px;color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+
+/* lanes */
+.lanes{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:start}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.map{background:var(--navy);border-radius:8px;padding:12px;color:#fff}
+.map svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th{background:var(--bg2);text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}
+td b{font-family:var(--head)}.tag{font-size:11px;font-weight:700;background:#E11D4818;color:var(--red);padding:2px 8px;border-radius:99px}
+.sample{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:560px){.why{grid-template-columns:1fr}}
+.why div{border-top:3px solid var(--navy);padding-top:16px}
+.why div:nth-child(odd){border-color:var(--red)}
+.why h3{font-size:18px;margin-bottom:8px}.why p{margin:0;color:var(--muted);font-size:15px}
+
+/* quote */
+.qgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px}
+@media(max-width:900px){.qgrid{grid-template-columns:1fr}}
+.person{background:var(--navy);color:#fff;border-radius:8px;padding:32px;min-width:0}
+.avatar{width:64px;height:64px;border-radius:50%;background:#E11D48;display:grid;place-items:center;font:700 24px var(--head);margin-bottom:16px}
+.person .role{color:var(--onnavy-m);font-size:14px;margin-bottom:20px}
+.mail{display:flex;gap:8px;align-items:center;background:#ffffff14;border:1px solid #ffffff2e;border-radius:4px;padding:10px 12px;flex-wrap:wrap}
+.mail code{font:600 14px var(--font);word-break:break-all;flex:1;min-width:0}
+.mail button{background:#fff;color:var(--navy);border:0;border-radius:3px;padding:6px 12px;font:600 13px var(--font);cursor:pointer}
+.sla{margin-top:20px;display:flex;gap:10px;align-items:flex-start;color:#D3DDEC;font-size:14px}
+.sla b{color:#fff}
+form.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0}
+form.q .full{grid-column:1/-1}
+@media(max-width:560px){form.q{grid-template-columns:1fr}}
+label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px;min-width:0}
+input,select,textarea{font:15px var(--font);padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--fg);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);border-color:var(--navy)}
+.track{margin-top:28px;background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.track input{flex:1;min-width:180px;width:auto}
+
+/* modal */
+.modal{position:fixed;inset:0;background:#0A192Fcc;display:grid;place-items:center;z-index:100;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:8px;max-width:520px;width:100%;padding:28px;max-height:90vh;overflow:auto}
+.mbox h3{font-size:22px;margin-bottom:8px}
+.steps{list-style:none;padding:0;margin:20px 0;display:grid;gap:0}
+.steps li{display:flex;gap:14px;padding:0 0 18px;position:relative;font-size:14px}
+.steps li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--line);margin-top:6px;flex:none}
+.steps li.done::before{background:var(--navy)}.steps li.now::before{background:var(--red);box-shadow:0 0 0 4px #E11D4833}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:5px;top:20px;bottom:0;width:2px;background:var(--line)}
+.steps small{color:var(--muted);display:block}
+
+/* footer */
+footer{background:#0A192F;color:#B6C4D8;padding-block:56px 24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1.2fr;gap:32px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+footer h4{color:#fff;font:700 13px var(--head);letter-spacing:.1em;text-transform:uppercase;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}footer a:hover{color:#fff}
+footer .logo{color:#fff;margin-bottom:12px}
+.copy{border-top:1px solid #ffffff22;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px}
+.note{color:#F59E0B;font-size:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<div class="topbar"><div class="wrap">
+  <div class="l"><span>✉ <b>lucas.nguyen@sunreignvn.com</b></span><span>☎ <b>+84 (0)xx xxx xxxx</b> <span style="opacity:.6">(placeholder)</span></span></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-l="vi" aria-pressed="true">VI</button><button data-l="en" aria-pressed="false">EN</button><button data-l="zh-CN" aria-pressed="false">简体</button><button data-l="zh-TW" aria-pressed="false">繁體</button>
+  </div>
+</div></div>
+
+<header class="main"><div class="wrap">
+  <a href="#top" class="logo" aria-label="Sun-Reign">
+    <!-- LOGO PLACEHOLDER: thay bằng <img src="/logo-sunreign.svg"> khi có file chính thức -->
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#0A192F"/><circle cx="20" cy="20" r="9" fill="none" stroke="#E11D48" stroke-width="2.5"/><path d="M5 26h30M20 11v18M12 15l16 10" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="22" y="6" width="9" height="6" fill="#E11D48"/></svg>
+    <span>SUN<span class="r">-</span>REIGN</span>
+  </a>
+  <nav id="nav">
+    <a href="#about" data-i="n_about">Về chúng tôi</a><a href="#services" data-i="n_serv">Dịch vụ</a><a href="#lanes" data-i="n_lanes">Tuyến vận chuyển</a><a href="#network" data-i="n_net">Mạng lưới</a><a href="#contact" data-i="n_contact">Liên hệ</a>
+  </nav>
+  <a href="#contact" class="btn btn-red" data-i="rfq" data-quote>Nhận báo giá</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <svg class="scene" viewBox="0 0 800 420" aria-hidden="true" fill="none">
+    <defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A7A" stop-opacity=".55"/><stop offset="1" stop-color="#FF5A7A" stop-opacity="0"/></linearGradient></defs>
+    <circle cx="560" cy="250" r="120" fill="url(#sun)"/>
+    <path d="M0 330h800v90H0z" fill="#0A192F" opacity=".55"/>
+    <path d="M60 330l30 40h520l40-40z" fill="#E8EEF7" opacity=".92"/>
+    <g opacity=".95">
+      <rect x="120" y="262" width="52" height="30" fill="#E11D48"/><rect x="174" y="262" width="52" height="30" fill="#2B5C8F"/><rect x="228" y="262" width="52" height="30" fill="#E8EEF7"/><rect x="282" y="262" width="52" height="30" fill="#E11D48"/><rect x="336" y="262" width="52" height="30" fill="#1B3A5C"/><rect x="390" y="262" width="52" height="30" fill="#2B5C8F"/><rect x="444" y="262" width="52" height="30" fill="#E8EEF7"/>
+      <rect x="147" y="230" width="52" height="30" fill="#2B5C8F"/><rect x="201" y="230" width="52" height="30" fill="#E8EEF7"/><rect x="255" y="230" width="52" height="30" fill="#E11D48"/><rect x="363" y="230" width="52" height="30" fill="#E11D48"/><rect x="417" y="230" width="52" height="30" fill="#1B3A5C"/>
+      <rect x="520" y="240" width="80" height="90" fill="#16406b"/><rect x="530" y="250" width="60" height="14" fill="#8FB3DB"/>
+    </g>
+    <path d="M620 330V150h14v180M620 160h-160M460 160v30" stroke="#B6C4D8" stroke-width="5"/>
+    <path d="M0 360q100-14 200 0t200 0 200 0 200 0" stroke="#4C7BB0" stroke-width="2" opacity=".6"/>
+  </svg>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#FF5A7A" data-i="h_eye">International Freight Forwarding · Việt Nam – Trung Quốc – Toàn cầu</div>
+    <h1 data-i="h_title">Kết nối chuỗi cung ứng <em>Việt Nam</em> với thế giới.</h1>
+    <p data-i="h_sub">Giao nhận vận tải quốc tế (Freight Forwarding) với lợi thế tuyến Việt – Trung và Nội Á: cước FCL/LCL cạnh tranh, thông quan chuẩn xác, theo dõi lô hàng 24/7.</p>
+    <div class="cta"><a href="#contact" class="btn btn-red" data-i="h_cta1" data-quote>Yêu cầu báo giá cước</a><a href="#services" class="btn btn-line" data-i="h_cta2">Khám phá dịch vụ</a></div>
+    <p class="pnote">Mockup: ảnh nền thật (tàu container tại Cát Lái / Hải Phòng) từ Unsplash sẽ thay cho hình minh họa SVG ở bản code.</p>
+    <div class="quick" id="quick">
+      <span class="lbl" data-i="q_lbl">Báo giá nhanh:</span>
+      <div class="seg" id="seg"><button aria-pressed="true" data-s="FCL">FCL</button><button aria-pressed="false" data-s="LCL">LCL</button><button aria-pressed="false" data-s="Air">Air</button><button aria-pressed="false" data-s="Customs">Customs</button></div>
+      <button class="btn btn-red" id="qgo" data-i="q_go">Báo giá dịch vụ đã chọn →</button>
+    </div>
+  </div>
+</section>
+<div class="after-hero"></div>
+
+<section class="metrics" id="about"><div class="wrap"><div class="mgrid">
+  <div><div class="n"><span class="cnt" data-to="10">0</span><i>+</i></div><span data-i="m1">Năm kinh nghiệm forwarding</span></div>
+  <div><div class="n"><span class="cnt" data-to="50">0</span><i>+</i></div><span data-i="m2">Quốc gia & vùng lãnh thổ kết nối</span></div>
+  <div><div class="n"><span class="cnt" data-to="10000">0</span><i>+</i></div><span data-i="m3">TEUs vận chuyển mỗi năm</span></div>
+  <div><div class="n">24<i>/</i>7</div><span data-i="m4">Hỗ trợ thông quan & theo dõi lô hàng</span></div>
+</div><p class="sample" style="margin-top:16px">Số liệu minh họa theo brief, cần ban lãnh đạo xác nhận trước khi công bố.</p></div></section>
+
+<section class="bg2" id="services"><div class="wrap">
+  <div class="eyebrow" data-i="s_eye">Dịch vụ cốt lõi</div>
+  <h2 class="sec-title" data-i="s_title">Giải pháp logistics trọn gói cho hàng xuất nhập khẩu</h2>
+  <p class="sec-sub" data-i="s_sub">Từ nhà máy tới cảng đích: một đầu mối, chứng từ rõ ràng, chi phí minh bạch.</p>
+  <div class="grid3" id="svcs"></div>
+</div></section>
+
+<section id="lanes"><div class="wrap">
+  <div class="eyebrow" data-i="l_eye">Tuyến trọng điểm</div>
+  <h2 class="sec-title" data-i="l_title">Việt Nam ⇄ Trung Quốc & Nội Á: lịch tàu dày, transit time ngắn</h2>
+  <p class="sec-sub" data-i="l_sub">Kết nối trực tiếp Hải Phòng, Cát Lái với các cảng chính Hoa Nam, Hoa Đông, Nhật Bản, Hàn Quốc; mở rộng đi Mỹ và EU.</p>
+  <div class="lanes">
+    <div class="map"><svg viewBox="0 0 520 340" role="img" aria-label="Sơ đồ tuyến">
+      <path d="M0 0h520v340H0z" fill="#0F2942"/>
+      <g stroke="#E11D48" stroke-width="1.6" fill="none" stroke-dasharray="5 4"><path d="M170 260Q260 200 330 140"/><path d="M170 260Q250 230 330 190"/><path d="M170 260Q300 280 400 220"/><path d="M170 260Q290 150 420 90"/><path d="M170 260Q330 240 440 160"/></g>
+      <g fill="#fff" font-family="Inter,sans-serif" font-size="12"><circle cx="170" cy="260" r="7" fill="#E11D48"/><text x="120" y="288">Hải Phòng / Cát Lái</text>
+      <circle cx="330" cy="140" r="5"/><text x="338" y="136">Thượng Hải</text><circle cx="330" cy="190" r="5"/><text x="338" y="204">Thâm Quyến</text><circle cx="400" cy="220" r="5"/><text x="408" y="236">Quảng Châu</text><circle cx="420" cy="90" r="5"/><text x="428" y="86">Busan</text><circle cx="440" cy="160" r="5"/><text x="448" y="164">Nhật Bản</text></g>
+    </svg></div>
+    <div><div class="tbl"><table><thead><tr><th>Tuyến (POL → POD)</th><th>Transit</th><th>Lịch tàu</th></tr></thead><tbody>
+      <tr><td><b>Hải Phòng → Thượng Hải</b></td><td>3–5 ngày</td><td><span class="tag">Hàng ngày</span></td></tr>
+      <tr><td><b>Hải Phòng → Ninh Ba</b></td><td>4–6 ngày</td><td><span class="tag">Hàng ngày</span></td></tr>
+      <tr><td><b>Cát Lái → Thâm Quyến</b></td><td>3–4 ngày</td><td><span class="tag">Hàng ngày</span></td></tr>
+      <tr><td><b>Cát Lái → Quảng Châu</b></td><td>4–5 ngày</td><td>5 chuyến/tuần</td></tr>
+      <tr><td><b>Hải Phòng → Busan</b></td><td>6–8 ngày</td><td>Hàng tuần</td></tr>
+      <tr><td><b>Cát Lái → Yokohama</b></td><td>8–11 ngày</td><td>Hàng tuần</td></tr>
+    </tbody></table></div><p class="sample">Transit time và lịch tàu mang tính minh họa, sẽ thay bằng dữ liệu thực từ bộ phận Pricing.</p></div>
+  </div>
+</div></section>
+
+<section class="bg2"><div class="wrap">
+  <div class="eyebrow" data-i="w_eye">Vì sao chọn Sun-Reign</div>
+  <h2 class="sec-title" data-i="w_title">Bốn lý do khách hàng xuất nhập khẩu ở lại lâu dài</h2><div style="height:24px"></div>
+  <div class="why">
+    <div><h3 data-i="w1t">Cước cạnh tranh & linh hoạt</h3><p data-i="w1d">Giá trực tiếp từ hãng tàu và đại lý, báo giá theo từng lô, không phụ phí ẩn.</p></div>
+    <div><h3 data-i="w2t">Am hiểu Hải quan & hàng chuyên biệt</h3><p data-i="w2d">Mã HS, C/O, kiểm tra chuyên ngành, hàng DG và siêu trường siêu trọng.</p></div>
+    <div><h3 data-i="w3t">Kết nối trực tiếp Việt – Trung – Toàn cầu</h3><p data-i="w3d">Trụ sở tại Trung Quốc, văn phòng Hà Nội & TP.HCM, mạng đại lý toàn cầu.</p></div>
+    <div><h3 data-i="w4t">Chăm sóc khách hàng 1-1</h3><p data-i="w4d">Một đầu mối phụ trách xuyên suốt, cập nhật trạng thái lô hàng chủ động.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="eyebrow" data-i="c_eye">Yêu cầu báo giá</div>
+  <h2 class="sec-title" data-i="c_title">Gửi thông tin lô hàng, nhận báo giá trong 2 giờ làm việc</h2><div style="height:24px"></div>
+  <div class="qgrid">
+    <div class="person">
+      <div class="avatar">LN</div><h3 style="font-size:24px">Lucas Nguyen</h3>
+      <div class="role">Business Development Manager (BD Manager)</div>
+      <div class="mail"><code id="mailtxt">lucas.nguyen@sunreignvn.com</code><button id="copy" type="button">Copy</button></div>
+      <div class="sla"><span>⏱</span><span data-i="c_sla"><b>Cam kết phản hồi báo giá trong 2 giờ làm việc</b> (Thứ Hai – Thứ Bảy).</span></div>
+      <div class="sla"><span>📍</span><span>Hà Nội: Dương Nội, Hà Đông<br>TP. Hồ Chí Minh, Việt Nam</span></div>
+      <div class="sla note">[Chỉnh số nhà chi tiết sau]</div>
+    </div>
+    <div>
+    <form class="q" id="qf">
+      <label>Công ty / Người liên hệ<input id="f1" required placeholder="Công ty ABC – Nguyễn Văn A"></label>
+      <label>Email / SĐT<input id="f2" required placeholder="ten@congty.com / 09xx xxx xxx"></label>
+      <label class="full">Phương thức vận chuyển<select id="svc"><option>FCL 20'</option><option>FCL 40'</option><option>LCL</option><option>Air</option><option>Trucking</option><option>Customs</option></select></label>
+      <label>Cảng đi (POL)<input id="f3" required placeholder="Hải Phòng (VNHPH)"></label>
+      <label>Cảng đến (POD)<input id="f4" required placeholder="Thượng Hải (CNSHA)"></label>
+      <label class="full">Tên hàng / Khối lượng dự kiến<textarea id="f5" rows="3" required placeholder="Linh kiện điện tử, 1×40'HC, ~18 tấn, ETD cuối tháng"></textarea></label>
+      <div class="full"><button class="btn btn-red" type="submit" data-i="c_send">Gửi yêu cầu báo giá</button></div>
+    </form>
+    <div class="track"><b style="font-size:14px" data-i="t_lbl">Tra cứu lô hàng</b><input id="tno" aria-label="Số B/L hoặc container" value="SRVN2412345"><button class="btn btn-red" id="tgo" type="button" data-i="t_go">Tra cứu</button></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer id="network"><div class="wrap">
+  <div class="fgrid">
+    <div><div class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="6" fill="#fff"/><circle cx="20" cy="20" r="9" fill="none" stroke="#E11D48" stroke-width="2.5"/><path d="M5 26h30M20 11v18M12 15l16 10" stroke="#0A192F" stroke-width="1.6" fill="none"/><rect x="22" y="6" width="9" height="6" fill="#E11D48"/></svg><span>SUN<span class="r">-</span>REIGN</span></div>Công ty TNHH Vận Tải Quốc Tế Sun-Reign<br>Sun-Reign International Transportation Co., Ltd</div>
+    <div><h4>Dịch vụ</h4><ul><li>Ocean Freight FCL/LCL</li><li>Air Freight</li><li>Customs Brokerage</li><li>Cross-Border Trucking</li><li>Project Cargo</li><li>Dangerous Goods</li></ul></div>
+    <div><h4>Văn phòng</h4><ul><li><b style="color:#fff">Hà Nội</b><br>Dương Nội, Hà Đông</li><li><b style="color:#fff">TP. Hồ Chí Minh</b><br>Việt Nam</li><li class="note">[Chỉnh số nhà chi tiết sau]</li></ul></div>
+    <div><h4>Liên hệ</h4><ul><li><b style="color:#fff">Lucas Nguyen</b><br>Business Development Manager</li><li>lucas.nguyen@sunreignvn.com</li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 Sun-Reign International Transportation Co., Ltd.</span><span>Chính sách bảo mật · Điều khoản dịch vụ · Điều kiện giao nhận (Trading Conditions)</span></div>
+</div></footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+const ICON={
+ ship:'<path d="M3 17l2 3h14l2-3M5 17l-1-6h16l-1 6M12 11V4h4M8 11V8h4"/>',
+ plane:'<path d="M2 14l20-8-8 16-3-7-9-1z"/>',
+ doc:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+ truck:'<path d="M2 6h12v10H2zM14 10h4l4 3v3h-8M6 19a2 2 0 100-.1M18 19a2 2 0 100-.1"/>',
+ box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/>',
+ warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.1"/>'};
+const SV=[
+ ['ship','Vận tải Đường biển (FCL & LCL)','Ocean Freight','Tuyến chuyên biệt Việt Nam – Trung Quốc, Nội Á, Mỹ, EU. Giá cước cạnh tranh trực tiếp với các hãng tàu lớn (COSCO, OOCL, MSC, Maersk…).'],
+ ['plane','Vận tải Hàng không','Air Freight','Tối ưu thời gian cho hàng gấp, linh kiện điện tử, hàng giá trị cao qua Nội Bài (HAN) và Tân Sơn Nhất (SGN).'],
+ ['doc','Khai báo Hải quan','Customs Brokerage','Thông quan nhanh, tư vấn mã HS, C/O (Form E, D, AK…), xử lý kiểm tra chuyên ngành.'],
+ ['truck','Vận tải Đa phương thức & Xuyên biên giới','Cross-Border Trucking','Vận chuyển đường bộ Việt – Trung, kết nối từ nhà máy tới cảng/cửa khẩu.'],
+ ['box','Hàng Dự án & Siêu trường Siêu trọng','Project & Oversized Cargo','Đóng gói, chằng buộc (lashing) chuyên dụng cho máy móc công nghiệp, thiết bị nhà máy.'],
+ ['warn','Xử lý Hàng Nguy Hiểm','Dangerous Goods (DG)','Tư vấn đóng gói, chứng từ và vận chuyển hàng DG theo chuẩn IMDG và IATA.']];
+document.getElementById('svcs').innerHTML=SV.map(s=>`<article class="card"><div class="ico"><svg viewBox="0 0 24 24">${ICON[s[0]]}</svg></div><h3>${s[1]}</h3><div class="en">${s[2]}</div><p>${s[3]}</p></article>`).join('');
+
+/* i18n: mock dictionary (vi/en/zh-CN/zh-TW). Bản code thật dùng next-intl, nội dung dài do biên dịch viên duyệt. */
+const T={
+vi:{},
+en:{n_about:'About',n_serv:'Services',n_lanes:'Trade Lanes',n_net:'Network',n_contact:'Contact',rfq:'Request a Quote',h_eye:'International Freight Forwarding · Vietnam – China – Worldwide',h_title:'Connecting <em>Vietnam</em> supply chains to the world.',h_sub:'International freight forwarding with a strong Vietnam–China and Intra-Asia edge: competitive FCL/LCL rates, accurate customs clearance, 24/7 shipment tracking.',h_cta1:'Request a freight quote',h_cta2:'Explore services',q_lbl:'Quick quote:',q_go:'Quote selected service →',m1:'Years in forwarding',m2:'Countries & territories connected',m3:'TEUs shipped per year',m4:'Customs & tracking support',s_eye:'Core services',s_title:'End-to-end logistics for import and export cargo',s_sub:'Factory to destination port: one point of contact, clear documents, transparent costs.',l_eye:'Key trade lanes',l_title:'Vietnam ⇄ China & Intra-Asia: dense sailings, short transit',l_sub:'Direct links from Hai Phong and Cat Lai to major ports in South and East China, Japan and Korea, extending to the US and EU.',w_eye:'Why Sun-Reign',w_title:'Four reasons shippers stay with us',w1t:'Competitive, flexible rates',w1d:'Direct carrier and agent rates, quoted per shipment, no hidden surcharges.',w2t:'Deep customs & special cargo know-how',w2d:'HS codes, C/O, specialised inspection, DG and oversized cargo.',w3t:'Direct Vietnam–China–global links',w3d:'HQ in China, offices in Hanoi and HCMC, global agent network.',w4t:'1-to-1 customer care',w4d:'One accountable owner, proactive shipment updates.',c_eye:'Request a quote',c_title:'Send your shipment details, get a quote within 2 working hours',c_sla:'<b>Quote response within 2 working hours</b> (Mon – Sat).',c_send:'Send quote request',t_lbl:'Track shipment',t_go:'Track'},
+'zh-CN':{n_about:'关于我们',n_serv:'服务',n_lanes:'重点航线',n_net:'网络',n_contact:'联系我们',rfq:'获取报价',h_eye:'国际货运代理 · 越南 – 中国 – 全球',h_title:'连接<em>越南</em>与世界的供应链。',h_sub:'专注越中及亚洲区域内航线的国际货运代理：FCL/LCL 运价有竞争力，清关准确高效，全天候货物跟踪。',h_cta1:'申请运价报价',h_cta2:'了解服务',q_lbl:'快速报价：',q_go:'为所选服务报价 →',m1:'年货代经验',m2:'已连接国家和地区',m3:'年运输 TEU',m4:'清关与货物跟踪支持',s_eye:'核心服务',s_title:'进出口货物一站式物流方案',s_sub:'从工厂到目的港：单一对接人、单证清晰、费用透明。',l_eye:'重点航线',l_title:'越南 ⇄ 中国及亚洲区域内：班次密集，时效短',l_sub:'海防、吉莱直达华南、华东主要港口及日韩，并延伸至美国和欧洲。',w_eye:'为何选择 Sun-Reign',w_title:'客户长期合作的四个理由',w1t:'运价有竞争力且灵活',w1d:'船公司与代理直接报价，按票报价，无隐藏附加费。',w2t:'精通清关与特种货物',w2d:'HS 编码、原产地证、专业查验、危险品及超大超重货。',w3t:'越中及全球直连网络',w3d:'总部在中国，河内与胡志明市设办事处，全球代理网络。',w4t:'一对一客户服务',w4d:'专人全程负责，主动更新货物状态。',c_eye:'申请报价',c_title:'提交货物信息，2 个工作小时内收到报价',c_sla:'<b>承诺 2 个工作小时内回复报价</b>（周一至周六）。',c_send:'提交报价申请',t_lbl:'货物跟踪',t_go:'查询'},
+'zh-TW':{n_about:'關於我們',n_serv:'服務',n_lanes:'重點航線',n_net:'網絡',n_contact:'聯絡我們',rfq:'取得報價',h_eye:'國際貨運承攬 · 越南 – 中國 – 全球',h_title:'連結<em>越南</em>與世界的供應鏈。',h_sub:'專注越中及亞洲區域內航線的國際貨運承攬：FCL/LCL 運價具競爭力，報關準確高效，全天候貨物追蹤。',h_cta1:'申請運價報價',h_cta2:'了解服務',q_lbl:'快速報價：',q_go:'為所選服務報價 →',m1:'年貨運承攬經驗',m2:'已連結國家與地區',m3:'年運輸 TEU',m4:'報關與貨物追蹤支援',s_eye:'核心服務',s_title:'進出口貨物一站式物流方案',s_sub:'從工廠到目的港：單一窗口、單據清楚、費用透明。',l_eye:'重點航線',l_title:'越南 ⇄ 中國及亞洲區域內：班次密集，航程短',l_sub:'海防、吉萊直達華南、華東主要港口及日韓，並延伸至美國與歐洲。',w_eye:'為何選擇 Sun-Reign',w_title:'客戶長期合作的四個理由',w1t:'運價具競爭力且靈活',w1d:'船公司與代理直接報價，按票報價，無隱藏附加費。',w2t:'精通報關與特殊貨物',w2d:'HS 編碼、原產地證明、專業查驗、危險品及超大超重貨。',w3t:'越中及全球直連網絡',w3d:'總部在中國，河內與胡志明市設辦事處，全球代理網絡。',w4t:'一對一客戶服務',w4d:'專人全程負責，主動更新貨物狀態。',c_eye:'申請報價',c_title:'提交貨物資訊，2 個工作小時內收到報價',c_sla:'<b>承諾 2 個工作小時內回覆報價</b>（週一至週六）。',c_send:'提交報價申請',t_lbl:'貨物追蹤',t_go:'查詢'}};
+const els=[...document.querySelectorAll('[data-i]')];els.forEach(e=>e.dataset.vi=e.innerHTML);
+function setLang(l){els.forEach(e=>{e.innerHTML=(T[l]&&T[l][e.dataset.i])||e.dataset.vi});document.documentElement.lang=l;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l))}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+/* counters */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const to=+en.target.dataset.to,t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/1400);en.target.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.4});
+document.querySelectorAll('.cnt').forEach(c=>{c.textContent=(+c.dataset.to).toLocaleString('en-US');io.observe(c)});
+
+/* nav, quick bar */
+document.getElementById('burger').onclick=()=>document.getElementById('nav').classList.toggle('open');
+document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>document.getElementById('nav').classList.remove('open'));
+let sel='FCL';document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{sel=b.dataset.s;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.getElementById('qgo').onclick=()=>{const m={FCL:"FCL 40'",LCL:'LCL',Air:'Air',Customs:'Customs'};document.getElementById('svc').value=m[sel];document.getElementById('contact').scrollIntoView({behavior:'smooth'});setTimeout(()=>document.getElementById('f1').focus({preventScroll:true}),600)};
+
+/* copy */
+document.getElementById('copy').onclick=async e=>{const t=document.getElementById('mailtxt');try{await navigator.clipboard.writeText(t.textContent);e.target.textContent='Đã copy ✓'}catch(_){const r=document.createRange();r.selectNodeContents(t);getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Đã chọn'}setTimeout(()=>e.target.textContent='Copy',2000)};
+
+/* modal */
+const M=document.getElementById('modal'),B=document.getElementById('mbox');
+function show(h){B.innerHTML=h+'<button class="btn btn-red" id="mc" type="button" style="margin-top:8px">Đóng</button>';M.hidden=false;document.getElementById('mc').onclick=()=>M.hidden=true;document.getElementById('mc').focus()}
+M.onclick=e=>{if(e.target===M)M.hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')M.hidden=true});
+document.getElementById('qf').onsubmit=e=>{e.preventDefault();const ref='SR-RFQ-'+Math.floor(100000+Math.random()*899999);
+ show(`<h3>Đã nhận yêu cầu báo giá ✓</h3><p style="color:var(--muted)">Mã yêu cầu <b>${ref}</b>.</p><p>Lucas Nguyen (BD Manager) sẽ phản hồi cước <b>${document.getElementById('svc').value}</b> tuyến <b>${document.getElementById('f3').value} → ${document.getElementById('f4').value}</b> trong vòng <b>2 giờ làm việc</b>.</p><p class="sample">Mockup: chưa gửi dữ liệu đi đâu. Bản thật sẽ gửi tới email/CRM.</p>`);e.target.reset()};
+document.getElementById('tgo').onclick=()=>show(`<h3>Lô hàng ${document.getElementById('tno').value||'SRVN2412345'}</h3><p style="color:var(--muted)">Hải Phòng (VNHPH) → Thượng Hải (CNSHA) · 1×40'HC · Dữ liệu mẫu</p>
+<ul class="steps"><li class="done"><div>Nhận booking<small>26/11 09:10 · Hà Nội</small></div></li><li class="done"><div>Hàng vào bãi, thông quan xuất<small>28/11 16:40 · Cảng Hải Phòng</small></div></li><li class="now"><div><b>Tàu đã rời cảng (ETD)</b><small>30/11 22:00 · dự kiến đến 04/12</small></div></li><li><div>Đến cảng đích (ETA)<small>04/12 · Thượng Hải</small></div></li><li><div>Giao hàng<small>Chờ cập nhật</small></div></li></ul>`);
+document.querySelectorAll('[data-quote]').forEach(a=>a.addEventListener('click',()=>{}));
+</script>
