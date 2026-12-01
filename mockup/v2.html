@@ -1,0 +1,925 @@
+<title>Sun-Reign Website v2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: corporate forwarder site. Navy hero with a live dot-matrix lane map of Asia (the one motion moment),
+   then alternating white / mist bands, a navy quote band, navy footer. Deliberately single light theme (brand-fixed). */
+:root{
+  --navy:#0A192F; --navy-2:#0F2942; --navy-3:#1A3A60;
+  --red:#E11D48; --red-2:#BE123C; --red-hi:#FF4D6D;
+  --ink:#0B1527; --muted:#52627A; --line:#E2E8F0; --paper:#FFFFFF; --mist:#F4F7FB; --on-navy:#C5D2E4; --ok:#16A34A;
+  --display:'Archivo','Arial Narrow',system-ui,sans-serif;
+  --body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI','PingFang SC','PingFang TC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:90;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font:800 clamp(30px,4.2vw,50px)/1.05 var(--display);font-stretch:84%;letter-spacing:-.01em;color:var(--navy)}
+h3{font:700 20px/1.25 var(--display);font-stretch:92%;color:var(--navy)}
+p{margin:0}
+.sec{padding-block:clamp(64px,9vw,112px)}
+.mist{background:var(--mist)}
+.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyebrow::before{content:"";width:8px;height:8px;background:currentColor;flex:none}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end;margin-bottom:48px}
+.sec-sub{color:var(--muted);font-size:17px;max-width:52ch}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr}}
+.fine{font-size:12px;color:var(--muted);margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--body);padding:14px 22px;border-radius:6px;border:1.5px solid transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;white-space:nowrap}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red-2)}
+.btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy-3)}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}.btn-ghost:hover{border-color:var(--navy)}
+.btn-light{border-color:rgba(255,255,255,.45);color:#fff}.btn-light:hover{background:#fff;color:var(--navy)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar + header */
+.topbar{background:var(--navy);color:var(--on-navy);font-size:13px}
+.topbar-in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px;flex-wrap:wrap}
+.tb-l{display:flex;gap:22px;flex-wrap:wrap;min-width:0}
+.tb-item{display:inline-flex;align-items:center;gap:7px}.tb-item b{color:#fff;font-weight:600}
+.tb-item svg.i{width:15px;height:15px}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.08);padding:3px;border-radius:6px}
+.lang button{background:none;border:0;color:var(--on-navy);font:600 12px var(--body);padding:5px 10px;border-radius:4px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+@media(max-width:640px){.hide-sm{display:none!important}}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:80;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);transition:box-shadow .2s}
+.hdr.scrolled{box-shadow:0 6px 24px rgba(10,25,47,.08)}
+.hdr-in{display:flex;align-items:center;gap:28px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand-t{display:flex;flex-direction:column;line-height:1}
+.brand-t b{font:800 23px var(--display);font-stretch:112%;letter-spacing:.05em;color:var(--navy)}
+.brand-t b span{color:var(--red)}
+.brand-t small{font:500 8.5px var(--mono);letter-spacing:.2em;color:var(--muted);margin-top:5px}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{font-weight:500;font-size:15px;padding:8px 12px;border-radius:6px;color:var(--ink);position:relative}
+nav.main a:hover{background:var(--mist)}
+nav.main a[aria-current="true"]{color:var(--red)}
+nav.main a[aria-current="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;background:var(--red)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:6px;padding:9px;cursor:pointer;color:var(--navy)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+@media(max-width:1060px){
+  nav.main{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:12px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);box-shadow:0 20px 30px rgba(10,25,47,.1)}
+  nav.main.open{display:flex}
+  .burger{display:block}
+  .hdr-cta{display:none}
+}
+
+/* hero */
+.hero{position:relative;color:#fff;background:
+  radial-gradient(ellipse 55% 65% at 80% 58%,rgba(225,29,72,.24),transparent 62%),
+  linear-gradient(180deg,#0A192F 0%,#0C1F3A 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 70%);mask-image:linear-gradient(90deg,#000 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:32px;align-items:center;padding-block:56px 40px}
+.hero .eyebrow{color:var(--red-hi)}
+.hero h1{font:800 clamp(40px,5.6vw,74px)/1 var(--display);font-stretch:80%;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--red-hi)}
+.lead{color:#D2DCEA;font-size:18px;max-width:52ch;margin-top:22px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.qbar{margin-top:34px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:14px}
+.qmodes{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.qmodes button{background:none;border:0;color:var(--on-navy);font:600 13px var(--body);padding:7px 12px;border-radius:5px;cursor:pointer}
+.qmodes button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+.qrow label{display:flex;flex-direction:column;gap:4px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#93A7C2;min-width:0}
+.qrow select,.qrow input{font:500 15px var(--body);color:#fff;background:rgba(10,25,47,.6);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:11px 12px;width:100%;min-width:0}
+.qrow select option{color:var(--ink)}
+.qrow .btn{align-self:end;height:46px}
+@media(max-width:560px){.qrow{grid-template-columns:1fr}}
+.map-frame{position:relative;width:100%;aspect-ratio:1/.92;max-width:100%}
+.map-frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:4%;bottom:5%;display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:var(--on-navy);background:rgba(10,25,47,.78);border:1px solid rgba(255,255,255,.12);padding:8px 12px;border-radius:6px}
+.hud b{color:#fff;font-weight:700}
+.hud-dot{width:8px;height:8px;border-radius:50%;background:var(--red-hi);box-shadow:0 0 0 0 rgba(255,77,109,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(255,77,109,0)}100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding-block:40px 24px}.map-frame{aspect-ratio:1/.85}}
+.ticker{position:relative;background:#071222;border-top:1px solid rgba(255,255,255,.08)}
+.ticker-in{display:flex;align-items:center;gap:16px}
+.tick-lab{flex:none;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 9px;border-radius:4px}
+.tick-win{overflow:hidden;flex:1;min-width:0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tick-track{display:inline-flex;gap:44px;padding-block:13px;white-space:nowrap;font:500 12.5px var(--mono);color:var(--on-navy);animation:tick 70s linear infinite}
+.tick-track b{color:#fff}
+.tick-track .st{color:#4ADE80}.tick-track .st.tight{color:#FBBF24}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:36px}}
+.about p.body{color:var(--muted);font-size:17px;margin-top:20px;max-width:58ch}
+.metrics{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.metric{padding:26px 26px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.metric:nth-child(2n){border-right:0}.metric:nth-child(n+3){border-bottom:0}
+.metric .n{font:800 clamp(38px,4.6vw,58px)/1 var(--display);font-stretch:85%;color:var(--navy);font-variant-numeric:tabular-nums}
+.metric .n i{font-style:normal;color:var(--red)}
+.metric span{display:block;color:var(--muted);font-size:14px;margin-top:8px}
+.carriers{margin-top:64px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center}
+.carriers p{font-size:14px;color:var(--muted)}
+.carrier-names{display:flex;flex-wrap:wrap;gap:14px 34px}
+.carrier-names span{font:800 19px var(--display);font-stretch:115%;letter-spacing:.06em;color:#9AA8BC}
+@media(max-width:760px){.carriers{grid-template-columns:1fr}}
+
+/* services */
+.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}
+.svc-list{display:flex;flex-direction:column;gap:6px}
+.svc-btn{display:grid;grid-template-columns:44px minmax(0,1fr) 18px;gap:14px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s}
+.svc-btn:hover{border-color:var(--navy)}
+.svc-btn .ib{width:44px;height:44px;border-radius:8px;background:var(--mist);display:grid;place-items:center;color:var(--navy)}
+.svc-btn .ib svg.i{width:22px;height:22px}
+.svc-btn b{display:block;font:700 16px/1.25 var(--display);font-stretch:95%}
+.svc-btn small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:3px}
+.svc-btn .arr{color:var(--muted)}
+.svc-btn[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.svc-btn[aria-selected="true"] .ib{background:var(--red);color:#fff}
+.svc-btn[aria-selected="true"] small,.svc-btn[aria-selected="true"] .arr{color:var(--on-navy)}
+.svc-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(24px,3.4vw,44px);position:relative;overflow:hidden;min-width:0}
+.svc-panel .big{position:absolute;right:-28px;top:-28px;width:220px;height:220px;color:var(--mist)}
+.svc-panel .big svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.1}
+.svc-panel .term{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);position:relative}
+.svc-panel h3{font-size:clamp(26px,3vw,36px);font-weight:800;font-stretch:84%;margin-top:10px;position:relative}
+.svc-panel p.d{color:var(--muted);font-size:16.5px;margin-top:16px;max-width:60ch;position:relative}
+.scope{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;position:relative}
+.scope li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.scope li svg.i{color:#fff;background:var(--navy);border-radius:50%;padding:3px;width:20px;height:20px;margin-top:2px}
+.fit{margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;position:relative}
+.fit b{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.svc-panel .btn{margin-top:26px;position:relative}
+
+/* lanes */
+.lane-ctl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.seg{display:inline-flex;background:var(--mist);border:1px solid var(--line);border-radius:8px;padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:9px 16px;border-radius:5px;font:600 14px var(--body);color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.seg button code{font:700 11px var(--mono);opacity:.7;margin-left:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:500 13.5px var(--body);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--red);color:var(--red);background:#FFF1F4}
+.lane-chart{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lrow{display:grid;grid-template-columns:210px minmax(0,1fr) 104px 86px 92px;gap:16px;align-items:center;padding:13px 20px;border-bottom:1px solid var(--line)}
+.lrow:last-child{border-bottom:0}
+.lrow.head{background:var(--mist);font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-block:10px}
+.lname b{font-weight:600}.lname code{font:500 11.5px var(--mono);color:var(--muted);margin-left:8px}
+.track{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/25% 100%,var(--mist);border-right:1px solid var(--line)}
+.track i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--navy)}
+.track i.fast{background:var(--red)}
+.axis{position:relative;height:14px}
+.axis span{position:absolute;top:0;transform:translateX(-50%)}
+.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.ltt{font:700 14px var(--mono);font-variant-numeric:tabular-nums;color:var(--navy)}
+.ltt small{font:500 11px var(--body);color:var(--muted);margin-left:3px}
+.lfq{font:500 13px var(--mono);color:var(--muted)}
+.ltag{font:700 10.5px var(--mono);letter-spacing:.06em;padding:4px 8px;border-radius:4px;text-transform:uppercase;justify-self:start}
+.ltag.d{background:#E8F7EE;color:#15803D}.ltag.t{background:#FFF4E0;color:#B45309}
+@media(max-width:760px){
+  .lrow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n t" "b b" "f g";gap:8px 12px}
+  .lrow.head{display:none}
+  .lname{grid-area:n;min-width:0}.track{grid-area:b}.ltt{grid-area:t}.lfq{grid-area:f}.ltag{grid-area:g;justify-self:end}
+}
+
+/* tools */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:none;display:inline-flex;align-items:center;gap:8px;background:none;border:0;border-bottom:3px solid transparent;padding:14px 18px;font:600 15px var(--body);color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--navy);border-color:var(--red)}
+.tool-wrap{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;padding:clamp(20px,3vw,36px)}
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-content:start}
+.inputs .w2{grid-column:span 2}
+.inputs label,.qform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink);min-width:0;position:relative}
+input,select,textarea{font:500 15px var(--body);color:var(--ink);background:#fff;border:1px solid #CBD5E1;border-radius:6px;padding:11px 12px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy);outline-offset:0;border-color:var(--navy)}
+.inputs input{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:var(--mist);border-radius:8px;padding:14px 16px;min-width:0}
+.kpi span{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font:800 26px/1.2 var(--display);font-stretch:88%;color:var(--navy);font-variant-numeric:tabular-nums;margin-top:4px;overflow-wrap:anywhere}
+.kpi b small{font:500 13px var(--body);color:var(--muted);margin-left:4px}
+.kpi.hl{background:var(--navy)}.kpi.hl span{color:var(--on-navy)}.kpi.hl b{color:#fff}.kpi.hl b small{color:var(--on-navy)}
+@media(max-width:520px){.kpis{grid-template-columns:1fr}}
+.rec{display:flex;align-items:center;gap:10px;margin:18px 0 14px;font-weight:600;flex-wrap:wrap}
+.rec span{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rec b{background:#FFF1F4;color:var(--red);border:1px solid #FECDD6;padding:6px 12px;border-radius:99px;font:700 14px var(--mono)}
+.fills{display:grid;gap:12px}
+.fill{display:grid;grid-template-columns:70px minmax(0,1fr) 112px;gap:12px;align-items:center;font-size:13px}
+.fill code{font:700 13px var(--mono);color:var(--navy)}
+.fill .bars{display:grid;gap:4px}
+.fill .bar{height:8px;background:var(--mist);border-radius:99px;overflow:hidden}
+.fill .bar i{display:block;height:100%;background:var(--navy);border-radius:99px;transition:width .3s}
+.fill .bar.w i{background:#7C93B5}
+.fill .bar i.over{background:var(--red)}
+.fill .pct{font:500 11.5px var(--mono);color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--navy);margin-right:6px;vertical-align:-1px}
+.legend i.w{background:#7C93B5}
+.cmp{display:grid;gap:10px;margin-top:18px}
+.cmp div{display:grid;grid-template-columns:150px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:13.5px}
+.cmp .bar{height:12px;background:var(--mist);border-radius:99px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:99px;background:#7C93B5}
+.cmp .bar i.win{background:var(--red)}
+.cmp b{font:700 13px var(--mono);text-align:right}
+@media(max-width:520px){.cmp div{grid-template-columns:1fr 80px}.cmp .bar{grid-column:1/-1;order:3}}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table.inco{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+.inco th{background:var(--mist);font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+.inco td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.inco tr:last-child td{border-bottom:0}
+.inco tbody tr{cursor:pointer;transition:background .15s}
+.inco tbody tr:hover{background:#FAFBFD}
+.inco tbody tr.on{background:#FFF1F4}
+.inco td:first-child{font:800 16px var(--display);font-stretch:95%;color:var(--navy);white-space:nowrap}
+.inco td:first-child small{font:600 9.5px var(--mono);color:#0E7490;background:#E0F2FE;padding:2px 5px;border-radius:3px;margin-left:6px;vertical-align:2px}
+.ch{display:inline-block;font:600 12px var(--body);padding:3px 9px;border-radius:99px;white-space:nowrap}
+.ch.s{background:var(--navy);color:#fff}.ch.b{border:1px solid var(--red);color:var(--red)}
+.dash{color:#A0AEC0}
+.inco-note{margin-top:14px;display:flex;gap:12px;align-items:flex-start;background:var(--navy);color:#fff;border-radius:8px;padding:14px 18px;font-size:15px}
+.inco-note b{color:var(--red-hi);font-family:var(--display);font-size:18px}
+.track-f{display:flex;gap:10px;flex-wrap:wrap}
+.track-f input{flex:1;min-width:200px;width:auto;font-family:var(--mono);font-weight:700;letter-spacing:.04em}
+.tcard{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.tcard{grid-template-columns:1fr}}
+.tsum{background:var(--mist);border-radius:10px;padding:22px;min-width:0}
+.troute{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.troute div b{display:block;font:800 30px var(--display);font-stretch:90%;color:var(--navy)}
+.troute div span{font-size:13px;color:var(--muted)}
+.troute div:last-child{text-align:right}
+.tprog{position:relative;height:4px;background:#D5DEEA;border-radius:4px;margin:22px 4px 26px}
+.tprog i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:4px}
+.tprog svg{position:absolute;top:50%;transform:translate(-50%,-50%);width:28px;height:28px;background:var(--red);color:#fff;border-radius:50%;padding:5px;stroke:#fff;fill:none;stroke-width:1.8}
+.tmeta{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;font-size:13px}
+.tmeta span{display:block;font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tmeta b{font:700 13.5px var(--mono);overflow-wrap:anywhere}
+.tline{list-style:none;margin:0;padding:0}
+.tline li{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;padding-bottom:18px}
+.tline li:not(:last-child)::after{content:"";position:absolute;left:6px;top:18px;bottom:0;width:2px;background:var(--line)}
+.tline li.done:not(:last-child)::after{background:var(--navy)}
+.tline .dot{width:14px;height:14px;border-radius:50%;border:2px solid #CBD5E1;background:#fff;margin-top:4px}
+.tline li.done .dot{background:var(--navy);border-color:var(--navy)}
+.tline li.now .dot{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px rgba(225,29,72,.18)}
+.tline b{font-weight:600}.tline li:not(.done):not(.now) b{color:var(--muted);font-weight:500}
+.tline small{display:block;color:var(--muted);font-size:12.5px}
+.tline time{font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+.sample{display:inline-block;font:700 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;background:#FEF3C7;color:#92400E;padding:3px 7px;border-radius:4px;vertical-align:middle}
+
+/* process */
+.steps4{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.steps4 li{position:relative;padding:0 24px 0 0}
+.steps4 .num{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.steps4 .num b{font:800 15px var(--mono);color:#fff;background:var(--navy);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.steps4 li:first-child .num b{background:var(--red)}
+.steps4 .num::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
+.steps4 li:last-child .num::after{display:none}
+.steps4 h3{margin-bottom:8px}.steps4 p{color:var(--muted);font-size:15px}
+@media(max-width:900px){.steps4{grid-template-columns:1fr 1fr;gap:36px 0}.steps4 li:nth-child(2) .num::after{display:none}}
+@media(max-width:560px){.steps4{grid-template-columns:1fr}.steps4 .num::after{display:none}}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px}
+@media(max-width:900px){.why{grid-template-columns:1fr;gap:32px}}
+.why-l .quote{margin-top:28px;font:700 clamp(20px,2.2vw,26px)/1.35 var(--display);font-stretch:92%;color:var(--navy);border-left:3px solid var(--red);padding-left:18px}
+.why-g{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.why-g div{padding:26px 24px 26px 0;border-bottom:1px solid var(--line);min-width:0}
+.why-g div:nth-child(odd){padding-right:28px;border-right:1px solid var(--line)}
+.why-g div:nth-child(even){padding-left:28px}
+.why-g svg.i{width:28px;height:28px;color:var(--red);margin-bottom:14px}
+.why-g h3{margin-bottom:8px}.why-g p{color:var(--muted);font-size:15px}
+@media(max-width:600px){.why-g{grid-template-columns:1fr}.why-g div:nth-child(n){padding:22px 0;border-right:0}}
+
+/* network */
+.offices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.offices{grid-template-columns:1fr 1fr}}@media(max-width:560px){.offices{grid-template-columns:1fr}}
+.off{border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:6px;min-width:0;background:#fff}
+.off .k{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.off h3{font-size:22px;font-weight:800;font-stretch:88%}
+.off p{color:var(--muted);font-size:14px;flex:1}
+.off .clock{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--muted)}
+.off .clock b{font:700 18px var(--mono);color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px var(--body);padding:4px 9px;border-radius:99px;background:#F1F5F9;color:var(--muted)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#94A3B8}
+.pill.open{background:#E8F7EE;color:#15803D}.pill.open::before{background:var(--ok)}
+.off.agent{background:var(--navy);border-color:var(--navy);color:#fff}
+.off.agent h3{color:#fff}.off.agent p{color:var(--on-navy)}.off.agent .k{color:var(--red-hi)}
+.off.agent .big{font:800 56px/1 var(--display);font-stretch:85%;color:#fff;margin-top:8px}
+.off.agent .big i{font-style:normal;color:var(--red-hi)}
+
+/* quote */
+.quote-band{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.quote-band::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;left:-200px;bottom:-320px;background:radial-gradient(circle,rgba(225,29,72,.35),transparent 65%);pointer-events:none}
+.qgrid{position:relative;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:48px;align-items:start}
+@media(max-width:960px){.qgrid{grid-template-columns:1fr}}
+.quote-band h2{color:#fff}
+.quote-band .eyebrow{color:var(--red-hi)}
+.lucas{margin-top:32px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:24px}
+.lucas-top{display:flex;gap:16px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--red),#9F1239);display:grid;place-items:center;font:800 22px var(--display);flex:none}
+.lucas-top b{display:block;font:800 22px var(--display);font-stretch:92%}
+.lucas-top span{color:var(--on-navy);font-size:14px}
+.mailbox{display:flex;align-items:center;gap:8px;margin-top:20px;background:rgba(10,25,47,.7);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:6px 6px 6px 14px}
+.mailbox code{flex:1;min-width:0;font:600 14px var(--mono);overflow-wrap:anywhere;user-select:all}
+.mailbox button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:9px 12px;font:600 13px var(--body);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.lfacts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px;color:#D2DCEA}
+.lfacts li{display:flex;gap:10px;align-items:flex-start}.lfacts svg.i{color:var(--red-hi);margin-top:3px}
+.lfacts b{color:#fff}
+.qform{background:#fff;color:var(--ink);border-radius:14px;padding:clamp(20px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.35);min-width:0}
+.qsteps{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.qsteps li{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--muted);min-width:0}
+.qsteps li::before{content:"";height:4px;border-radius:4px;background:var(--line)}
+.qsteps li.on::before,.qsteps li.done::before{background:var(--red)}
+.qsteps li.on{color:var(--navy);font-weight:600}
+.qsteps li span{font:700 11px var(--mono);margin-right:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset .full{grid-column:1/-1}
+@media(max-width:560px){fieldset{grid-template-columns:1fr}}
+.qform label.bad input,.qform label.bad select,.qform label.bad textarea{border-color:var(--red);background:#FFF7F8}
+.qform label.bad::after{content:attr(data-err);font:500 12px var(--body);color:var(--red)}
+.chk{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important;background:var(--mist);padding:12px 14px;border-radius:6px}
+.chk input{width:18px;height:18px;flex:none;accent-color:var(--red)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.qnav .sp{flex:1}
+
+/* footer */
+footer{background:#071222;color:#9FB0C8;font-size:14px;padding-block:64px 28px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:540px){.fgrid{grid-template-columns:1fr}}
+footer h4{margin:0 0 16px;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a:hover{color:#fff}
+footer .brand-t b{color:#fff}footer .brand-t small{color:#7C8FAD}
+.fco{margin-top:18px;line-height:1.6}
+.fbot{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px}
+.fbot .mk{color:#FBBF24}
+
+/* floating contact + modal */
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:85;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-btn{width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px rgba(225,29,72,.45)}
+.fab-btn svg.i{width:24px;height:24px}
+.fab-panel{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px rgba(10,25,47,.2);padding:14px;width:min(290px,calc(100vw - 40px))}
+.fab-panel h4{margin:0 0 10px;font:700 15px var(--display);color:var(--navy)}
+.fab-row{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border-radius:8px}
+.fab-row:hover{background:var(--mist)}
+.fab-row .ic{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;color:#fff;font:800 12px var(--display)}
+.fab-row b{display:block;font-size:14px}.fab-row small{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;z-index:120;background:rgba(7,18,34,.72);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mbox{background:#fff;border-radius:14px;max-width:540px;width:100%;max-height:88vh;overflow:auto;padding:30px}
+.mbox .okic{width:52px;height:52px;border-radius:50%;background:#E8F7EE;color:var(--ok);display:grid;place-items:center;margin-bottom:16px}
+.mbox .okic svg.i{width:26px;height:26px;stroke-width:2.4}
+.mbox h3{font-size:24px;font-weight:800;font-stretch:88%}
+.mbox p{margin-top:10px;color:var(--muted)}
+.mbox dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:18px 0;padding:16px;background:var(--mist);border-radius:8px;font-size:14px}
+.mbox dt{color:var(--muted)}.mbox dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mbox .btn{margin-top:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+
+<div class="topbar"><div class="wrap topbar-in">
+  <div class="tb-l">
+    <span class="tb-item"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><b>lucas.nguyen@sunreignvn.com</b></span>
+    <span class="tb-item"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><b>+84 xxx xxx xxx</b></span>
+    <span class="tb-item hide-sm"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i="top_hours"></span></span>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-l="vi">VI</button><button type="button" data-l="en">EN</button><button type="button" data-l="zh-CN">简体</button><button type="button" data-l="zh-TW">繁體</button>
+  </div>
+</div></div>
+
+<header class="hdr" id="hdr"><div class="wrap hdr-in">
+  <a class="brand" href="#top" aria-label="Sun-Reign">
+    <!-- LOGO PLACEHOLDER: thay khối <svg> + chữ bên dưới bằng <img src="/brand/sunreign-logo.svg" alt="Sun-Reign"> khi có file logo chính thức -->
+    <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0A192F"/><path d="M11 17l3-6 3 4 3-7 3 7 3-4 3 6z" fill="#fff"/><path d="M11 26a9 9 0 0 1 18 0z" fill="#E11D48"/><path d="M8 29.5h24M11 33h18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="brand-t"><b>SUN<span>-</span>REIGN</b><small>INTERNATIONAL TRANSPORTATION</small></span>
+  </a>
+  <nav class="main" id="nav">
+    <a href="#about" data-i="nav_about"></a><a href="#services" data-i="nav_services"></a><a href="#lanes" data-i="nav_lanes"></a><a href="#tools" data-i="nav_tools"></a><a href="#network" data-i="nav_network"></a><a href="#quote" data-i="nav_contact"></a>
+  </nav>
+  <a class="btn btn-red hdr-cta" href="#quote" data-i="cta_quote"></a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</div><div class="progress" id="prog"></div></header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-i="hero_eye"></p>
+      <h1 data-i="hero_h"></h1>
+      <p class="lead" data-i="hero_p"></p>
+      <div class="cta-row"><a class="btn btn-red" href="#quote" data-i="hero_cta1"></a><a class="btn btn-light" href="#services" data-i="hero_cta2"></a></div>
+      <div class="qbar">
+        <div class="qmodes" id="qbModes" role="group" aria-label="Mode"></div>
+        <div class="qrow">
+          <label><span data-i="qb_pol"></span><select id="qbPol"></select></label>
+          <label><span data-i="qb_pod"></span><input id="qbPod" list="podList" value="Shanghai (CNSHA)" autocomplete="off"></label>
+          <button class="btn btn-red" type="button" id="qbGo"><span data-i="qb_go"></span><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="map-frame">
+      <canvas id="map" role="img" aria-label="Map of Sun-Reign trade lanes from Hai Phong and Cat Lai across Asia"></canvas>
+      <div class="hud"><span class="hud-dot"></span><b data-i="map_hud"></b><span>13</span><span>·</span><span data-i="map_note"></span></div>
+    </div>
+  </div>
+  <div class="ticker"><div class="wrap ticker-in"><span class="tick-lab" data-i="tick_label"></span><div class="tick-win"><div class="tick-track" id="tick"></div></div></div></div>
+</section>
+<datalist id="podList"></datalist>
+
+<section class="sec" id="about"><div class="wrap">
+  <div class="about">
+    <div><p class="eyebrow" data-i="ab_eye"></p><h2 data-i="ab_h"></h2><p class="body" data-i="ab_p"></p></div>
+    <div class="metrics">
+      <div class="metric"><div class="n"><span class="cnt" data-to="10">10</span><i>+</i></div><span data-i="m1"></span></div>
+      <div class="metric"><div class="n"><span class="cnt" data-to="50">50</span><i>+</i></div><span data-i="m2"></span></div>
+      <div class="metric"><div class="n"><span class="cnt" data-to="10000">10,000</span><i>+</i></div><span data-i="m3"></span></div>
+      <div class="metric"><div class="n">24<i>/</i>7</div><span data-i="m4"></span></div>
+    </div>
+  </div>
+  <div class="carriers"><p data-i="carriers"></p><div class="carrier-names"><span>COSCO</span><span>OOCL</span><span>MSC</span><span>MAERSK</span><span>ONE</span><span>EVERGREEN</span><span>CMA CGM</span><span>SITC</span><span>WAN HAI</span></div></div>
+  <p class="fine" data-i="m_note"></p>
+</div></section>
+
+<section class="sec mist" id="services"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-i="sv_eye"></p><h2 data-i="sv_h"></h2></div><p class="sec-sub" data-i="sv_p"></p></div>
+  <div class="svc"><div class="svc-list" id="svcList" role="tablist" aria-orientation="vertical"></div><div class="svc-panel" id="svcPanel" role="tabpanel"></div></div>
+</div></section>
+
+<section class="sec" id="lanes"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-i="ln_eye"></p><h2 data-i="ln_h"></h2></div><p class="sec-sub" data-i="ln_p"></p></div>
+  <div class="lane-ctl"><div class="seg" id="laneO" role="group"></div><div class="chips" id="laneR" role="group"></div></div>
+  <div class="lane-chart" id="laneChart"></div>
+  <p class="fine" data-i="ln_note"></p>
+</div></section>
+
+<section class="sec mist" id="tools"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-i="tl_eye"></p><h2 data-i="tl_h"></h2></div><p class="sec-sub" data-i="tl_p"></p></div>
+  <div class="tabs" role="tablist" id="toolTabs">
+    <button type="button" role="tab" data-tab="cbm"><svg class="i" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span data-i="tab_cbm"></span></button>
+    <button type="button" role="tab" data-tab="air"><svg class="i" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg><span data-i="tab_air"></span></button>
+    <button type="button" role="tab" data-tab="inco"><svg class="i" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 9h18M9 3v18"/></svg><span data-i="tab_inco"></span></button>
+    <button type="button" role="tab" data-tab="track"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i="tab_track"></span></button>
+  </div>
+  <div class="tool-wrap">
+    <div data-panel="cbm">
+      <div class="calc">
+        <div class="inputs">
+          <label><span data-i="c_len"></span><input id="cL" type="number" inputmode="decimal" min="1" value="60"></label>
+          <label><span data-i="c_wid"></span><input id="cW" type="number" inputmode="decimal" min="1" value="40"></label>
+          <label><span data-i="c_hei"></span><input id="cH" type="number" inputmode="decimal" min="1" value="50"></label>
+          <label><span data-i="c_qty"></span><input id="cQ" type="number" inputmode="numeric" min="1" value="220"></label>
+          <label class="w2"><span data-i="c_kg"></span><input id="cK" type="number" inputmode="decimal" min="0" value="18"></label>
+        </div>
+        <div id="cbmOut"></div>
+      </div>
+      <p class="fine" data-i="c_capnote"></p>
+    </div>
+    <div data-panel="air" hidden>
+      <div class="calc">
+        <div class="inputs">
+          <label><span data-i="c_len"></span><input id="aL" type="number" inputmode="decimal" min="1" value="120"></label>
+          <label><span data-i="c_wid"></span><input id="aW" type="number" inputmode="decimal" min="1" value="80"></label>
+          <label><span data-i="c_hei"></span><input id="aH" type="number" inputmode="decimal" min="1" value="100"></label>
+          <label><span data-i="c_qty"></span><input id="aQ" type="number" inputmode="numeric" min="1" value="4"></label>
+          <label class="w2"><span data-i="c_kg"></span><input id="aK" type="number" inputmode="decimal" min="0" value="150"></label>
+        </div>
+        <div id="airOut"></div>
+      </div>
+      <p class="fine" data-i="a_rule"></p>
+    </div>
+    <div data-panel="inco" hidden>
+      <p class="fine" style="margin:0 0 14px" data-i="i_hint"></p>
+      <div class="tbl-wrap"><table class="inco" id="incoT"></table></div>
+      <div class="inco-note" id="incoNote"></div>
+    </div>
+    <div data-panel="track" hidden>
+      <form class="track-f" id="trackF"><input id="tNo" value="SRHPH2412051" aria-label="B/L"><button class="btn btn-red" type="submit" data-i="t_go"></button></form>
+      <div id="trackOut"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-i="pr_eye"></p><h2 data-i="pr_h"></h2></div></div>
+  <ol class="steps4">
+    <li><div class="num"><b>01</b></div><h3 data-i="p1t"></h3><p data-i="p1d"></p></li>
+    <li><div class="num"><b>02</b></div><h3 data-i="p2t"></h3><p data-i="p2d"></p></li>
+    <li><div class="num"><b>03</b></div><h3 data-i="p3t"></h3><p data-i="p3d"></p></li>
+    <li><div class="num"><b>04</b></div><h3 data-i="p4t"></h3><p data-i="p4d"></p></li>
+  </ol>
+</div></section>
+
+<section class="sec mist"><div class="wrap why">
+  <div class="why-l"><p class="eyebrow" data-i="wy_eye"></p><h2 data-i="wy_h"></h2><p class="quote" data-i="wy_q"></p></div>
+  <div class="why-g">
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3 data-i="w1t"></h3><p data-i="w1d"></p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg><h3 data-i="w2t"></h3><p data-i="w2d"></p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><h3 data-i="w3t"></h3><p data-i="w3d"></p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3 data-i="w4t"></h3><p data-i="w4d"></p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="network"><div class="wrap">
+  <div class="sec-head"><div><p class="eyebrow" data-i="nw_eye"></p><h2 data-i="nw_h"></h2></div><p class="sec-sub" data-i="nw_p"></p></div>
+  <div class="offices" id="offices"></div>
+</div></section>
+
+<section class="sec quote-band" id="quote"><div class="wrap qgrid">
+  <div>
+    <p class="eyebrow" data-i="qt_eye"></p><h2 data-i="qt_h"></h2>
+    <div class="lucas">
+      <div class="lucas-top"><div class="avatar">LN</div><div><b>Lucas Nguyen</b><span data-i="lc_role"></span></div></div>
+      <div class="mailbox"><code id="mailTxt">lucas.nguyen@sunreignvn.com</code><button type="button" id="copyMail"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg><span data-i="copy"></span></button></div>
+      <ul class="lfacts">
+        <li><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i="lc_sla"></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span data-i="lc_lang"></span></li>
+        <li><svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i="lc_addr"></span></li>
+      </ul>
+    </div>
+  </div>
+  <form class="qform" id="qf" novalidate>
+    <ol class="qsteps" id="qSteps"><li class="on"><div><span>01</span><b data-i="s1"></b></div></li><li><div><span>02</span><b data-i="s2"></b></div></li><li><div><span>03</span><b data-i="s3"></b></div></li></ol>
+    <fieldset data-step="1">
+      <label class="full"><span data-i="f_mode"></span><select id="qMode" required></select></label>
+      <label><span data-i="f_pol"></span><select id="qPol" required></select></label>
+      <label><span data-i="f_pod"></span><input id="qPod" list="podList" required placeholder="Shanghai (CNSHA)" autocomplete="off"></label>
+      <label><span data-i="f_inco"></span><select id="qInco"></select></label>
+      <label><span data-i="f_ready"></span><input id="qReady" type="date"></label>
+    </fieldset>
+    <fieldset data-step="2" hidden>
+      <label class="full"><span data-i="f_goods"></span><input id="qGoods" required placeholder="Furniture / Electronic components / Coffee beans"></label>
+      <label><span data-i="f_kg"></span><input id="qKg" type="number" inputmode="decimal" min="0" required placeholder="18000"></label>
+      <label><span data-i="f_cbm"></span><input id="qCbm" type="number" inputmode="decimal" min="0" placeholder="56"></label>
+      <label class="full chk"><input id="qDg" type="checkbox"><span data-i="f_dg"></span></label>
+    </fieldset>
+    <fieldset data-step="3" hidden>
+      <label><span data-i="f_company"></span><input id="qCompany" required autocomplete="organization"></label>
+      <label><span data-i="f_name"></span><input id="qName" required autocomplete="name"></label>
+      <label><span data-i="f_email"></span><input id="qEmail" type="email" required autocomplete="email"></label>
+      <label><span data-i="f_phone"></span><input id="qPhone" autocomplete="tel"></label>
+      <label class="full"><span data-i="f_note"></span><textarea id="qNote" rows="3"></textarea></label>
+    </fieldset>
+    <div class="qnav"><button class="btn btn-ghost" type="button" id="qBack" data-i="back" hidden></button><span class="sp"></span><button class="btn btn-navy" type="button" id="qNext" data-i="next"></button><button class="btn btn-red" type="submit" id="qSend" data-i="send" hidden></button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#fff"/><path d="M11 17l3-6 3 4 3-7 3 7 3-4 3 6z" fill="#0A192F"/><path d="M11 26a9 9 0 0 1 18 0z" fill="#E11D48"/><path d="M8 29.5h24M11 33h18" stroke="#0A192F" stroke-width="1.8" stroke-linecap="round"/></svg><span class="brand-t"><b>SUN<span>-</span>REIGN</b><small>INTERNATIONAL TRANSPORTATION</small></span></div>
+      <p class="fco">Công ty TNHH Vận Tải Quốc Tế Sun-Reign<br>Sun-Reign International Transportation Co., Ltd</p>
+      <p class="fco" data-i="ft_tag"></p>
+    </div>
+    <div><h4 data-i="nav_services"></h4><ul><li>Ocean Freight · FCL / LCL</li><li>Air Freight</li><li>Customs Brokerage</li><li>Cross-Border Trucking</li><li>Project Cargo · OOG</li><li>Dangerous Goods</li></ul></div>
+    <div><h4 data-i="ft_off"></h4><ul id="fOff"></ul></div>
+    <div><h4 data-i="nav_contact"></h4><ul><li><b style="color:#fff">Lucas Nguyen</b><br><span data-i="lc_role"></span></li><li>lucas.nguyen@sunreignvn.com</li><li>+84 xxx xxx xxx</li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 Sun-Reign International Transportation Co., Ltd.</span><span data-i="ft_legal"></span><span class="mk" data-i="ft_mock"></span></div>
+</div></footer>
+
+<div class="fab">
+  <div class="fab-panel" id="fabPanel" hidden>
+    <h4 data-i="fl_t"></h4>
+    <div class="fab-row"><span class="ic" style="background:#0068FF">Zalo</span><div><b>Zalo · Lucas Nguyen</b><small data-i="fl_id"></small></div></div>
+    <div class="fab-row"><span class="ic" style="background:#07C160">WC</span><div><b>WeChat · Sun-Reign</b><small data-i="fl_id"></small></div></div>
+    <div class="fab-row"><span class="ic" style="background:var(--navy)"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><b>Email</b><small>lucas.nguyen@sunreignvn.com</small></div></div>
+  </div>
+  <button class="fab-btn" id="fabBtn" type="button" aria-label="Contact" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true"><div class="mbox" id="mbox"></div></div>
+
+<script>
+/* ---------- i18n: [vi, en, zh-CN, zh-TW] ---------- */
+const D={
+top_hours:['T2–T7 · 8:00–17:30 (GMT+7)','Mon–Sat · 8:00–17:30 (GMT+7)','周一至周六 · 8:00–17:30 (GMT+7)','週一至週六 · 8:00–17:30 (GMT+7)'],
+nav_about:['Về chúng tôi','About','关于我们','關於我們'],nav_services:['Dịch vụ','Services','服务','服務'],nav_lanes:['Tuyến trọng điểm','Trade lanes','重点航线','重點航線'],nav_tools:['Công cụ','Tools','工具','工具'],nav_network:['Mạng lưới','Network','服务网络','服務網絡'],nav_contact:['Liên hệ','Contact','联系我们','聯絡我們'],
+cta_quote:['Nhận báo giá','Request a quote','获取报价','取得報價'],
+hero_eye:['International Freight Forwarding · Việt Nam ⇄ Trung Quốc ⇄ Toàn cầu','International Freight Forwarding · Vietnam ⇄ China ⇄ Worldwide','国际货运代理 · 越南 ⇄ 中国 ⇄ 全球','國際貨運承攬 · 越南 ⇄ 中國 ⇄ 全球'],
+hero_h:['Đưa hàng Việt Nam <em>ra thế giới</em>, đúng chuyến, đúng chi phí.','Moving Vietnam’s cargo <em>to the world</em>, on the right sailing, at the right cost.','让越南货物<em>通达全球</em>，班期准确，成本可控。','讓越南貨物<em>通達全球</em>，船期準確，成本可控。'],
+hero_p:['Sun-Reign kết nối Hải Phòng, Cát Lái và cửa khẩu Lạng Sơn với các cảng Trung Quốc, Nội Á, Mỹ và EU. Một đầu mối lo trọn booking, chứng từ, thông quan và giao hàng.','Sun-Reign links Hai Phong, Cat Lai and the Lang Son border with ports across China, Intra-Asia, the US and EU. One contact handles booking, documents, customs and delivery.','Sun-Reign 连接海防、吉莱港及谅山口岸与中国、亚洲区域、美国和欧洲各港口。一位对接人负责订舱、单证、清关与派送。','Sun-Reign 連結海防、吉萊港及諒山口岸與中國、亞洲區域、美國和歐洲各港口。一位窗口負責訂艙、單證、報關與配送。'],
+hero_cta1:['Yêu cầu báo giá cước','Get a freight quote','申请运价','申請運價'],hero_cta2:['Khám phá dịch vụ','Explore services','了解服务','了解服務'],
+qb_pol:['Điểm đi','Origin','起运地','起運地'],qb_pod:['Điểm đến','Destination','目的地','目的地'],qb_go:['Xem giá','Get rates','查询运价','查詢運價'],
+map_hud:['Tuyến khai thác','Active lanes','运营航线','營運航線'],map_note:['sơ đồ minh họa','illustrative','示意图','示意圖'],
+tick_label:['Lịch tàu tuần này','Sailings this week','本周船期','本週船期'],tick_open:['Còn chỗ','Space open','有舱位','有艙位'],tick_tight:['Sắp đầy','Filling fast','舱位紧张','艙位緊張'],
+ab_eye:['Về Sun-Reign','About Sun-Reign','关于 Sun-Reign','關於 Sun-Reign'],
+ab_h:['Gốc ở Trung Quốc, vận hành tại Việt Nam','Rooted in China, operating in Vietnam','扎根中国，立足越南','紮根中國，立足越南'],
+ab_p:['Công ty TNHH Vận Tải Quốc Tế Sun-Reign có trụ sở chính tại Trung Quốc và văn phòng tại Hà Nội, TP. Hồ Chí Minh. Đội ngũ chứng từ, hải quan và pricing tại chỗ phục vụ chủ hàng Việt Nam trên tuyến Việt – Trung, Nội Á và đi Mỹ, EU.','Sun-Reign International Transportation Co., Ltd is headquartered in China with offices in Hanoi and Ho Chi Minh City. Local documentation, customs and pricing teams serve Vietnamese shippers on Vietnam–China, Intra-Asia, US and EU lanes.','Sun-Reign 国际运输有限公司总部位于中国，在河内和胡志明市设有办事处。本地单证、报关与运价团队为越南货主提供越中、亚洲区域及美欧航线服务。','Sun-Reign 國際運輸有限公司總部位於中國，在河內與胡志明市設有辦事處。在地單證、報關與運價團隊為越南貨主提供越中、亞洲區域及美歐航線服務。'],
+m1:['Năm kinh nghiệm forwarding','Years in forwarding','年货代经验','年貨運承攬經驗'],m2:['Quốc gia trong mạng lưới đại lý','Countries in our agent network','个国家代理网络','個國家代理網絡'],m3:['TEUs vận chuyển mỗi năm','TEUs shipped per year','标箱 / 年','標準櫃 / 年'],m4:['Theo dõi lô hàng & hỗ trợ thông quan','Shipment tracking & customs support','货物跟踪与清关支持','貨物追蹤與報關支援'],
+carriers:['Booking trực tiếp với các hãng tàu hàng đầu','Booking direct with leading carriers','直接与主要船公司订舱','直接與主要船公司訂艙'],
+m_note:['Số liệu và danh sách hãng tàu là minh họa, cần ban lãnh đạo xác nhận trước khi công bố.','Figures and carrier list are illustrative and need management sign-off before launch.','数据及船公司名单为示例，上线前需管理层确认。','數據及船公司名單為示例，上線前需管理層確認。'],
+sv_eye:['Dịch vụ cốt lõi','Core services','核心服务','核心服務'],sv_h:['Sáu năng lực, một đầu mối chịu trách nhiệm','Six capabilities, one accountable contact','六大能力，一个负责窗口','六大能力，一個負責窗口'],
+sv_p:['Chọn một dịch vụ để xem phạm vi công việc và loại hàng phù hợp.','Pick a service to see what it covers and which cargo it suits.','选择服务，查看服务范围和适用货物。','選擇服務，查看服務範圍與適用貨物。'],
+sv_fit:['Phù hợp','Suits','适用','適用'],sv_cta:['Báo giá dịch vụ này','Quote this service','为此服务报价','為此服務報價'],
+ln_eye:['Tuyến trọng điểm','Key trade lanes','重点航线','重點航線'],ln_h:['Việt Nam ⇄ Trung Quốc & Nội Á: lịch dày, transit ngắn','Vietnam ⇄ China & Intra-Asia: dense sailings, short transit','越南 ⇄ 中国及亚洲区域：班次密集，航程短','越南 ⇄ 中國及亞洲區域：班次密集，航程短'],
+ln_p:['Thời gian vận chuyển cảng – cảng (ngày) và tần suất chuyến mỗi tuần, theo cảng xuất phát.','Port-to-port transit time in days and weekly sailings, by origin port.','按起运港显示港到港航程（天）及每周班次。','按起運港顯示港到港航程（天）及每週班次。'],
+ln_dest:['Cảng đến','Destination','目的港','目的港'],ln_tt:['Transit (ngày)','Transit (days)','航程（天）','航程（天）'],ln_freq:['Tần suất','Frequency','班次','班次'],ln_svc:['Dịch vụ','Service','服务','服務'],
+ln_days:['ngày','days','天','天'],ln_wk:['chuyến/tuần','/week','班/周','班/週'],ln_d:['Đi thẳng','Direct','直航','直航'],ln_t:['Chuyển tải','T/S','中转','轉運'],
+r_all:['Tất cả','All','全部','全部'],r_cn:['Trung Quốc','China','中国','中國'],r_nea:['Đông Bắc Á','NE Asia','东北亚','東北亞'],r_sea:['Đông Nam Á','SE Asia','东南亚','東南亞'],r_us:['Mỹ','USA','美国','美國'],r_eu:['Châu Âu','Europe','欧洲','歐洲'],
+ln_note:['Dữ liệu minh họa. Bản chính thức lấy từ bộ phận Pricing và cập nhật hằng tuần.','Illustrative data. The live version pulls from the Pricing team weekly.','示例数据，正式版每周由运价部门更新。','示例數據，正式版每週由運價部門更新。'],
+tl_eye:['Công cụ cho chủ hàng','Shipper tools','货主工具','貨主工具'],tl_h:['Tính trước, hỏi giá nhanh hơn','Work it out before you ask for a rate','先算一算，询价更快','先算一算，詢價更快'],
+tl_p:['Những phép tính dân xuất nhập khẩu làm mỗi ngày, ngay trên website.','The calculations import–export teams do every day, right on the site.','进出口人员每天要做的计算，直接在网站上完成。','進出口人員每天要做的計算，直接在網站上完成。'],
+tab_cbm:['Tính CBM & container','CBM & container','体积与箱型','體積與櫃型'],tab_air:['Trọng lượng tính cước Air','Air chargeable weight','空运计费重','空運計費重'],tab_inco:['Incoterms® 2020','Incoterms® 2020','贸易术语 2020','貿易條規 2020'],tab_track:['Tra cứu lô hàng','Track shipment','货物跟踪','貨物追蹤'],
+c_len:['Dài (cm)','Length (cm)','长 (cm)','長 (cm)'],c_wid:['Rộng (cm)','Width (cm)','宽 (cm)','寬 (cm)'],c_hei:['Cao (cm)','Height (cm)','高 (cm)','高 (cm)'],c_qty:['Số kiện','Packages','件数','件數'],c_kg:['Trọng lượng mỗi kiện (kg)','Weight per package (kg)','每件重量 (kg)','每件重量 (kg)'],
+c_cbm:['Tổng thể tích','Total volume','总体积','總體積'],c_tw:['Tổng trọng lượng','Total weight','总重量','總重量'],c_rt:['Revenue ton','Revenue ton','计费吨','計費噸'],c_rec:['Đề xuất','Suggested','建议','建議'],c_lcl:['LCL (hàng lẻ)','LCL','拼箱 LCL','併櫃 LCL'],
+c_vol:['Thể tích','Volume','体积','體積'],c_wt:['Tải trọng','Payload','载重','載重'],
+c_capnote:['Dung tích xếp thực tế tham khảo: 20\'GP ≈ 28 CBM, 40\'GP ≈ 58 CBM, 40\'HC ≈ 68 CBM. Chưa tính pallet và giới hạn tải trọng đường bộ.','Practical loadable volume: 20\'GP ≈ 28 CBM, 40\'GP ≈ 58 CBM, 40\'HC ≈ 68 CBM. Excludes pallets and road weight limits.','实际可装体积参考：20\'GP ≈ 28 CBM，40\'GP ≈ 58 CBM，40\'HC ≈ 68 CBM，未计托盘及公路限重。','實際可裝體積參考：20\'GP ≈ 28 CBM，40\'GP ≈ 58 CBM，40\'HC ≈ 68 CBM，未計棧板及公路限重。'],
+a_gross:['Trọng lượng thực','Gross weight','实际毛重','實際毛重'],a_vol:['Trọng lượng thể tích','Volumetric weight','体积重','材積重'],a_ch:['Trọng lượng tính cước','Chargeable weight','计费重','計費重'],
+a_byvol:['Hãng bay tính theo trọng lượng thể tích','Volumetric weight applies','按体积重计费','按材積重計費'],a_bygross:['Hãng bay tính theo trọng lượng thực','Gross weight applies','按实际毛重计费','按實際毛重計費'],
+a_rule:['Công thức IATA: Dài × Rộng × Cao (cm) ÷ 6000 cho mỗi kiện. Hãng bay thu cước theo số lớn hơn giữa trọng lượng thực và trọng lượng thể tích.','IATA rule: L × W × H (cm) ÷ 6000 per package. Airlines charge the higher of gross and volumetric weight.','IATA 规则：每件 长×宽×高 (cm) ÷ 6000，航空公司按毛重与体积重较大者计费。','IATA 規則：每件 長×寬×高 (cm) ÷ 6000，航空公司按毛重與材積重較大者計費。'],
+i_term:['Điều kiện','Term','术语','條規'],i_exp:['Thông quan XK','Export clearance','出口清关','出口報關'],i_main:['Cước chính','Main carriage','主运费','主運費'],i_ins:['Bảo hiểm bắt buộc','Insurance duty','保险义务','保險義務'],i_imp:['Thông quan NK','Import clearance','进口清关','進口報關'],i_del:['Giao tới người mua','Delivery to buyer','送至买方','送至買方'],
+i_s:['Người bán','Seller','卖方','賣方'],i_b:['Người mua','Buyer','买方','買方'],i_risk:['Rủi ro chuyển giao','Risk transfers','风险转移','風險轉移'],i_sea:['Biển','Sea','海运','海運'],
+i_hint:['Bấm vào một điều kiện để xem điểm chuyển giao rủi ro. Dùng tham khảo, không thay thế hợp đồng mua bán.','Tap a term to see where risk transfers. For reference only; your sales contract governs.','点击术语查看风险转移点。仅供参考，以买卖合同为准。','點擊條規查看風險轉移點。僅供參考，以買賣合約為準。'],
+t_go:['Tra cứu','Track','查询','查詢'],t_sample:['Dữ liệu mẫu','Sample data','示例数据','示例數據'],t_vessel:['Tàu / Chuyến','Vessel / Voyage','船名 / 航次','船名 / 航次'],t_cntr:['Container','Container','箱号','櫃號'],t_etd:['Ngày tàu chạy','ETD','开航日','開航日'],t_eta:['Dự kiến đến','ETA','预计到港','預計到港'],
+pr_eye:['Quy trình','How it works','服务流程','服務流程'],pr_h:['Bốn bước từ yêu cầu đến giao hàng','Four steps from enquiry to delivery','从询价到交货的四个步骤','從詢價到交貨的四個步驟'],
+p1t:['Báo giá trong 2 giờ','Quote in 2 hours','2 小时内报价','2 小時內報價'],p1d:['Gửi POL, POD và thông tin hàng. Nhận giá all-in kèm lịch tàu phù hợp.','Send POL, POD and cargo details. Get an all-in rate with a matching schedule.','提供起运港、目的港及货物信息，获取全包运价与匹配船期。','提供起運港、目的港及貨物資訊，取得全包運價與匹配船期。'],
+p2t:['Booking & chứng từ','Booking & documents','订舱与单证','訂艙與單證'],p2d:['Giữ chỗ, kiểm tra Invoice, Packing List, C/O và phát hành bản nháp B/L.','Secure space, check invoice, packing list and C/O, and issue a draft B/L.','锁定舱位，核对发票、装箱单、原产地证，出具提单草稿。','鎖定艙位，核對發票、裝箱單、原產地證，出具提單草稿。'],
+p3t:['Thông quan & xếp hàng','Customs & loading','清关与装运','報關與裝運'],p3d:['Khai báo VNACCS, kéo container, hạ bãi trước giờ cut-off.','File the VNACCS declaration, truck the container and gate in before cut-off.','VNACCS 申报，拖柜，截关前进港。','VNACCS 申報，拖櫃，截關前進港。'],
+p4t:['Theo dõi & giao hàng','Track & deliver','跟踪与派送','追蹤與配送'],p4d:['Cập nhật trạng thái chủ động, đại lý đầu đến giao tận kho người nhận.','Proactive status updates; destination agents deliver to the consignee’s door.','主动更新状态，目的港代理送货到收货人仓库。','主動更新狀態，目的港代理送貨到收貨人倉庫。'],
+wy_eye:['Vì sao chọn Sun-Reign','Why Sun-Reign','为何选择 Sun-Reign','為何選擇 Sun-Reign'],wy_h:['Lợi thế của forwarder có mặt ở cả hai đầu tuyến','The edge of being at both ends of the lane','扎根航线两端的优势','紮根航線兩端的優勢'],
+wy_q:['Hàng của bạn được xử lý bởi chính người của Sun-Reign ở cả Việt Nam lẫn Trung Quốc, không qua nhiều lớp đại lý trung gian.','Your cargo is handled by Sun-Reign’s own people in both Vietnam and China, not passed through layers of agents.','您的货物在越南和中国两端都由 Sun-Reign 自己的团队操作，不经过层层代理。','您的貨物在越南和中國兩端都由 Sun-Reign 自己的團隊操作，不經過層層代理。'],
+w1t:['Cước cạnh tranh, minh bạch','Competitive, transparent rates','运价有竞争力且透明','運價具競爭力且透明'],w1d:['Giá all-in theo từng lô, ghi rõ local charges hai đầu, không phát sinh phụ phí bất ngờ.','All-in rates per shipment with local charges at both ends spelled out. No surprise surcharges.','按票全包报价，两端本地费用列明，无意外附加费。','按票全包報價，兩端當地費用列明，無意外附加費。'],
+w2t:['Am hiểu Hải quan & hàng đặc thù','Customs and special-cargo know-how','精通清关与特种货物','精通報關與特殊貨物'],w2d:['Tư vấn mã HS, C/O ưu đãi FTA, kiểm tra chuyên ngành, hàng DG và quá khổ.','HS classification, FTA preferential C/O, specialised inspections, DG and out-of-gauge cargo.','HS 编码、FTA 优惠原产地证、专项查验、危险品及超限货。','HS 編碼、FTA 優惠原產地證、專項查驗、危險品及超限貨。'],
+w3t:['Hai đầu tuyến, một hệ thống','Both ends, one system','航线两端，一个体系','航線兩端，一個體系'],w3d:['Trụ sở tại Trung Quốc, văn phòng tại Hà Nội và TP.HCM: chứng từ và release hàng xử lý ngay tại hai đầu.','HQ in China, offices in Hanoi and HCMC: documents and cargo release handled at both ends.','总部在中国，河内与胡志明市设办事处：两端直接处理单证与放货。','總部在中國，河內與胡志明市設辦事處：兩端直接處理單證與放貨。'],
+w4t:['Một người phụ trách từ đầu đến cuối','One owner, start to finish','一人负责，全程跟进','一人負責，全程跟進'],w4d:['Mỗi khách hàng có đầu mối riêng, làm việc bằng tiếng Việt, Anh và Trung.','Every account has a dedicated contact working in Vietnamese, English and Chinese.','每位客户有专属对接人，可用越、英、中文沟通。','每位客戶有專屬窗口，可用越、英、中文溝通。'],
+nw_eye:['Mạng lưới','Network','服务网络','服務網絡'],nw_h:['Có mặt tại hai đầu tuyến Việt – Trung','On the ground at both ends of the Vietnam–China lane','扎根越中航线两端','紮根越中航線兩端'],
+nw_p:['Giờ địa phương và trạng thái làm việc cập nhật trực tiếp.','Local time and office status, updated live.','实时显示当地时间与办公状态。','即時顯示當地時間與辦公狀態。'],
+nw_hq:['Trụ sở chính','Head office','总部','總部'],nw_vn:['Văn phòng Việt Nam','Vietnam office','越南办事处','越南辦事處'],nw_ag:['Đại lý toàn cầu','Global agents','全球代理','全球代理'],
+nw_agd:['Đối tác đại lý cho hàng đi Mỹ, EU, Trung Đông và châu Phi.','Agent partners for the US, EU, Middle East and Africa.','覆盖美国、欧洲、中东及非洲的代理伙伴。','涵蓋美國、歐洲、中東及非洲的代理夥伴。'],nw_ctry:['quốc gia','countries','个国家','個國家'],
+nw_open:['Đang làm việc','Open now','营业中','營業中'],nw_closed:['Ngoài giờ','Closed now','非工作时间','非營業時間'],
+addr_hq:['Trung Quốc · địa chỉ cập nhật sau','China · address to be confirmed','中国 · 地址待确认','中國 · 地址待確認'],addr_hn:['Dương Nội, Hà Đông, Hà Nội · số nhà cập nhật sau','Duong Noi, Ha Dong, Hanoi · street number to be confirmed','河内市河东郡阳内坊 · 门牌待确认','河內市河東郡陽內坊 · 門牌待確認'],addr_hcm:['TP. Hồ Chí Minh · địa chỉ cập nhật sau','Ho Chi Minh City · address to be confirmed','胡志明市 · 地址待确认','胡志明市 · 地址待確認'],
+qt_eye:['Yêu cầu báo giá','Request a quote','申请报价','申請報價'],qt_h:['Gửi thông tin lô hàng, nhận báo giá trong 2 giờ làm việc','Send your shipment, get a quote within 2 working hours','提交货物信息，2 个工作小时内获得报价','提交貨物資訊，2 個工作小時內取得報價'],
+lc_role:['Business Development Manager','Business Development Manager','业务拓展经理','業務拓展經理'],lc_sla:['Cam kết phản hồi trong <b>2 giờ làm việc</b>','Reply within <b>2 working hours</b>','承诺 <b>2 个工作小时内</b>回复','承諾 <b>2 個工作小時內</b>回覆'],
+lc_lang:['Làm việc bằng tiếng Việt · English · 中文','Works in Vietnamese · English · Chinese','可使用越南语 · 英语 · 中文','可使用越南語 · 英語 · 中文'],lc_addr:['Hà Nội (Dương Nội, Hà Đông) · TP. Hồ Chí Minh','Hanoi (Duong Noi, Ha Dong) · Ho Chi Minh City','河内（河东阳内）· 胡志明市','河內（河東陽內）· 胡志明市'],
+copy:['Sao chép','Copy','复制','複製'],copied:['Đã sao chép','Copied','已复制','已複製'],selected:['Đã chọn, nhấn Ctrl+C','Selected, press Ctrl+C','已选中，请按 Ctrl+C','已選取，請按 Ctrl+C'],
+s1:['Tuyến & phương thức','Route & mode','航线与方式','航線與方式'],s2:['Hàng hóa','Cargo','货物','貨物'],s3:['Liên hệ','Contact','联系方式','聯絡方式'],
+next:['Tiếp tục','Continue','继续','繼續'],back:['Quay lại','Back','返回','返回'],send:['Gửi yêu cầu báo giá','Send quote request','提交报价申请','提交報價申請'],
+f_mode:['Phương thức vận chuyển','Shipping mode','运输方式','運輸方式'],f_pol:['Cảng đi (POL)','Port of loading (POL)','起运港 (POL)','起運港 (POL)'],f_pod:['Cảng đến (POD)','Port of discharge (POD)','目的港 (POD)','目的港 (POD)'],f_inco:['Điều kiện giao hàng (Incoterm)','Incoterm','贸易术语','貿易條規'],f_ready:['Ngày hàng sẵn sàng','Cargo ready date','货好日期','貨好日期'],
+f_goods:['Tên hàng','Commodity','品名','品名'],f_kg:['Tổng trọng lượng (kg)','Gross weight (kg)','总毛重 (kg)','總毛重 (kg)'],f_cbm:['Tổng thể tích (CBM)','Volume (CBM)','总体积 (CBM)','總體積 (CBM)'],f_dg:['Hàng nguy hiểm (DG), có MSDS','Dangerous goods (DG), MSDS available','危险品 (DG)，有 MSDS','危險品 (DG)，有 MSDS'],
+f_company:['Công ty','Company','公司','公司'],f_name:['Người liên hệ','Contact person','联系人','聯絡人'],f_email:['Email','Email','邮箱','電子郵件'],f_phone:['Điện thoại / Zalo / WeChat','Phone / Zalo / WeChat','电话 / Zalo / 微信','電話 / Zalo / 微信'],f_note:['Ghi chú','Notes','备注','備註'],
+f_req:['Vui lòng điền trường này.','Please fill in this field.','请填写此项。','請填寫此項。'],f_mail:['Email chưa đúng định dạng.','Check the email format.','邮箱格式不正确。','電子郵件格式不正確。'],
+ok_t:['Đã nhận yêu cầu báo giá','Quote request received','已收到报价申请','已收到報價申請'],ok_b:['Lucas Nguyen sẽ gửi báo giá trong vòng 2 giờ làm việc.','Lucas Nguyen will send your quote within 2 working hours.','Lucas Nguyen 将在 2 个工作小时内发送报价。','Lucas Nguyen 將在 2 個工作小時內發送報價。'],
+ok_ref:['Mã yêu cầu','Reference','申请编号','申請編號'],ok_route:['Tuyến','Route','航线','航線'],ok_mode:['Phương thức','Mode','方式','方式'],ok_cargo:['Hàng hóa','Cargo','货物','貨物'],
+ok_mock:['Bản mockup: dữ liệu chưa được gửi đi đâu.','Mockup: nothing has been sent.','演示版：数据未实际发送。','展示版：資料未實際發送。'],close:['Đóng','Close','关闭','關閉'],
+ft_tag:['Giao nhận vận tải quốc tế · Việt Nam ⇄ Trung Quốc ⇄ Toàn cầu','International freight forwarding · Vietnam ⇄ China ⇄ Worldwide','国际货运代理 · 越南 ⇄ 中国 ⇄ 全球','國際貨運承攬 · 越南 ⇄ 中國 ⇄ 全球'],ft_off:['Văn phòng','Offices','办事处','辦事處'],
+ft_legal:['Chính sách bảo mật · Điều khoản sử dụng · Điều kiện giao nhận','Privacy · Terms of use · Trading conditions','隐私政策 · 使用条款 · 运输条款','隱私政策 · 使用條款 · 運輸條款'],ft_mock:['Mockup v2 · nội dung và số liệu minh họa','Mockup v2 · illustrative content and figures','演示稿 v2 · 内容与数据为示例','展示稿 v2 · 內容與數據為示例'],
+fl_t:['Liên hệ nhanh','Quick contact','快速联系','快速聯絡'],fl_id:['ID sẽ cập nhật','ID to be added','ID 待补充','ID 待補充']
+};
+const LI={vi:0,en:1,'zh-CN':2,'zh-TW':3};
+const LOC={vi:'vi-VN',en:'en-US','zh-CN':'zh-CN','zh-TW':'zh-TW'};
+let LANG='vi';
+try{const s=localStorage.getItem('sr-lang');if(s&&s in LI)LANG=s}catch(e){}
+const pick=a=>{if(!Array.isArray(a))return a;const i=LI[LANG];return a[i]??(i===3?a[2]:undefined)??a[1]??a[0]};
+const t=k=>D[k]?pick(D[k]):k;
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC[LANG],{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const IC={
+ ship:'<path d="M12 10.2V14M12 2v3M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"/><path d="M19.4 20A11.6 11.6 0 0 0 21 14l-8.2-3.6a2 2 0 0 0-1.6 0L3 14a11.6 11.6 0 0 0 2.8 7.8"/><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+ plane:'<path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
+ doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+ truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.7a1 1 0 0 0-.2-.6l-3.5-4.3a1 1 0 0 0-.8-.4H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+ box:'<path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.7 1.7 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.7 1.7 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5z"/><path d="M10 21.9V14L2.1 9.1M10 14l11.9-6.9M14 19.8v-8.1M18 17.5V9.4"/>',
+ warn:'<path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4M12 17h.01"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',arr:'<path d="m9 18 6-6-6-6"/>'};
+const svg=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24">${IC[k]}</svg>`;
+
+/* ---------- data ---------- */
+const PN={HPH:['Hải Phòng','Hai Phong','海防','海防'],CLI:['Cát Lái','Cat Lai','吉莱','吉萊'],CMT:['Cái Mép','Cai Mep','盖梅','蓋梅'],HAN:['Hà Nội','Hanoi','河内','河內'],SGN:['Tân Sơn Nhất','Tan Son Nhat','新山一','新山一'],LSN:['Lạng Sơn (Hữu Nghị)','Lang Son (Huu Nghi)','谅山（友谊关）','諒山（友誼關）'],NNG:['Nam Ninh','Nanning','南宁','南寧'],
+SHA:['Thượng Hải','Shanghai','上海','上海'],NGB:['Ninh Ba','Ningbo','宁波','寧波'],TAO:['Thanh Đảo','Qingdao','青岛','青島'],SHK:['Thâm Quyến (Shekou)','Shenzhen (Shekou)','深圳（蛇口）','深圳（蛇口）'],NSA:['Quảng Châu (Nansha)','Guangzhou (Nansha)','广州（南沙）','廣州（南沙）'],KHH:['Cao Hùng','Kaohsiung','高雄','高雄'],PUS:['Busan','Busan','釜山','釜山'],YOK:['Yokohama','Yokohama','横滨','橫濱'],SIN:['Singapore','Singapore','新加坡','新加坡'],LCH:['Laem Chabang','Laem Chabang','林查班','林查班'],LAX:['Los Angeles','Los Angeles','洛杉矶','洛杉磯'],RTM:['Rotterdam','Rotterdam','鹿特丹','鹿特丹'],HAM:['Hamburg','Hamburg','汉堡','漢堡'],EU:['EU','EU','欧洲','歐洲']};
+const ORIG=[['HPH','VNHPH'],['CLI','VNCLI'],['CMT','VNCMT'],['HAN','VNHAN'],['SGN','VNSGN'],['LSN','VNLSN']];
+const DEST=[
+ {c:'SHA',u:'CNSHA',r:'cn',hph:[4,6,7,'d'],cli:[6,8,5,'d']},{c:'NGB',u:'CNNGB',r:'cn',hph:[5,7,6,'d'],cli:[6,8,4,'d']},{c:'TAO',u:'CNTAO',r:'cn',hph:[6,8,4,'d'],cli:[8,10,3,'d']},
+ {c:'SHK',u:'CNSHK',r:'cn',hph:[2,4,7,'d'],cli:[3,5,7,'d']},{c:'NSA',u:'CNNSA',r:'cn',hph:[3,4,5,'d'],cli:[3,5,6,'d']},
+ {c:'KHH',u:'TWKHH',r:'nea',hph:[4,6,3,'d'],cli:[3,5,4,'d']},{c:'PUS',u:'KRPUS',r:'nea',hph:[6,8,5,'d'],cli:[7,9,4,'d']},{c:'YOK',u:'JPYOK',r:'nea',hph:[8,10,3,'d'],cli:[8,11,3,'d']},
+ {c:'SIN',u:'SGSIN',r:'sea',hph:[5,7,4,'d'],cli:[2,4,7,'d']},{c:'LCH',u:'THLCH',r:'sea',hph:[4,6,3,'d'],cli:[2,3,6,'d']},
+ {c:'LAX',u:'USLAX',r:'us',hph:[22,28,2,'t'],cli:[16,20,3,'d']},{c:'RTM',u:'NLRTM',r:'eu',hph:[32,38,2,'t'],cli:[26,30,2,'d']},{c:'HAM',u:'DEHAM',r:'eu',hph:[34,40,2,'t'],cli:[28,32,2,'d']}];
+const MODES=[['FCL20',"FCL 20'GP"],['FCL40',"FCL 40'GP"],['FCL40HC',"FCL 40'HC"],['LCL','LCL'],['AIR','Air freight'],['TRUCK','Trucking VN ⇄ CN'],['OOG','Project / OOG'],['CUSTOMS','Customs brokerage']];
+const QB=[['FCL40',['FCL','FCL','整柜 FCL','整櫃 FCL']],['LCL',['LCL','LCL','拼箱 LCL','併櫃 LCL']],['AIR',['Air','Air','空运','空運']],['TRUCK',['Trucking','Trucking','陆运','陸運']],['CUSTOMS',['Hải quan','Customs','报关','報關']]];
+const SV=[
+ {k:'ship',m:'FCL40',term:'Ocean Freight · FCL / LCL',n:['Vận tải đường biển','Ocean freight','海运','海運'],
+  d:['Booking FCL và gom hàng LCL từ Hải Phòng, Cát Lái, Cái Mép đi Trung Quốc, Nội Á, Mỹ và EU, với giá cước cạnh tranh trực tiếp cùng COSCO, OOCL, MSC, Maersk và các hãng nội Á.','FCL booking and LCL consolidation from Hai Phong, Cat Lai and Cai Mep to China, Intra-Asia, the US and EU, at rates competitive with COSCO, OOCL, MSC, Maersk and intra-Asia carriers.','从海防、吉莱、盖梅出发的整柜订舱与拼箱服务，覆盖中国、亚洲区域、美国和欧洲，运价对标中远、东方海外、MSC、马士基及亚洲区域船公司。','從海防、吉萊、蓋梅出發的整櫃訂艙與併櫃服務，涵蓋中國、亞洲區域、美國和歐洲，運價對標中遠、東方海外、MSC、馬士基及亞洲區域船公司。'],
+  s:[['Giữ chỗ mùa cao điểm, theo dõi cut-off','Gom hàng LCL hằng tuần tại HPH & HCM','Phát hành HBL, telex release, surrender'],['Peak-season space protection and cut-off tracking','Weekly LCL consolidation in HPH and HCM','HBL issuance, telex release, surrender'],['旺季舱位保障与截关跟踪','海防、胡志明每周拼箱','签发分单、电放、提单交回'],['旺季艙位保障與截關追蹤','海防、胡志明每週併櫃','簽發分提單、電放、提單繳回']],
+  f:['Dệt may · Đồ gỗ · Nông sản · Linh kiện','Garments · Furniture · Agri products · Components','纺织服装 · 家具 · 农产品 · 零部件','紡織成衣 · 家具 · 農產品 · 零組件']},
+ {k:'plane',m:'AIR',term:'Air Freight · HAN / SGN',n:['Vận tải hàng không','Air freight','空运','空運'],
+  d:['Giải pháp cho hàng gấp, linh kiện điện tử và hàng giá trị cao qua Nội Bài (HAN) và Tân Sơn Nhất (SGN), bay thẳng hoặc nối chuyến qua PVG, CAN, HKG.','For urgent cargo, electronics and high-value goods via Noi Bai (HAN) and Tan Son Nhat (SGN), direct or connecting via PVG, CAN and HKG.','经内排 (HAN) 和新山一 (SGN) 运送急件、电子元件和高价值货物，直飞或经浦东、白云、香港中转。','經內排 (HAN) 與新山一 (SGN) 運送急件、電子零件和高價值貨物，直飛或經浦東、白雲、香港轉機。'],
+  s:[['Hàng consol và thuê chuyến (charter)','Door-to-door cho hàng gấp','Hàng pin lithium theo IATA DGR'],['Consolidation and charter','Door-to-door for urgent cargo','Lithium batteries under IATA DGR'],['集拼与包机','急件门到门','锂电池按 IATA DGR 操作'],['集運與包機','急件戶到戶','鋰電池依 IATA DGR 操作']],
+  f:['Điện tử · Mẫu hàng · Dược phẩm · Thời trang','Electronics · Samples · Pharma · Fashion','电子 · 样品 · 医药 · 时装','電子 · 樣品 · 醫藥 · 時裝']},
+ {k:'doc',m:'CUSTOMS',term:'Customs Brokerage · VNACCS/VCIS',n:['Khai báo hải quan','Customs brokerage','报关服务','報關服務'],
+  d:['Khai báo trên VNACCS/VCIS, tư vấn mã HS, thuế suất ưu đãi và C/O (Form E, D, AK, VK, EUR.1). Xử lý kiểm tra chuyên ngành và hàng luồng vàng, luồng đỏ.','VNACCS/VCIS declarations, HS classification, preferential duty and C/O (Form E, D, AK, VK, EUR.1). Specialised inspections and yellow/red channel handling.','VNACCS/VCIS 申报、HS 归类、优惠税率及原产地证（Form E、D、AK、VK、EUR.1），处理专项查验及黄/红通道。','VNACCS/VCIS 申報、HS 歸類、優惠稅率及原產地證（Form E、D、AK、VK、EUR.1），處理專項查驗及黃/紅通道。'],
+  s:[['Tư vấn mã HS trước khi nhập hàng','Xin C/O và tối ưu thuế theo FTA','Kiểm dịch, kiểm tra chất lượng, giấy phép'],['HS code advice before import','C/O and FTA duty optimisation','Quarantine, quality checks and permits'],['进口前 HS 编码咨询','原产地证与 FTA 税率优化','检疫、质检与许可证'],['進口前 HS 編碼諮詢','原產地證與 FTA 稅率優化','檢疫、品檢與許可證']],
+  f:['Máy móc · Thực phẩm · Hóa chất · Mỹ phẩm','Machinery · Food · Chemicals · Cosmetics','机械 · 食品 · 化工 · 化妆品','機械 · 食品 · 化工 · 化妝品']},
+ {k:'truck',m:'TRUCK',term:'Cross-Border Trucking · VN ⇄ CN',n:['Vận tải xuyên biên giới','Cross-border trucking','跨境陆运','跨境陸運'],
+  d:['Xe container và xe thùng qua Hữu Nghị – Bằng Tường, Lào Cai – Hà Khẩu, Móng Cái – Đông Hưng, nối nhà máy với cảng và kho tại Hoa Nam.','Container and box trucks via Huu Nghi–Pingxiang, Lao Cai–Hekou and Mong Cai–Dongxing, linking factories to ports and warehouses in South China.','集装箱车及厢式车经友谊关–凭祥、老街–河口、芒街–东兴口岸，连接工厂与华南港口及仓库。','貨櫃車及廂型車經友誼關–憑祥、老街–河口、芒街–東興口岸，連接工廠與華南港口及倉庫。'],
+  s:[['FTL và LTL hai chiều Việt – Trung','Chuyển tải tại cửa khẩu','Theo dõi hành trình GPS'],['Two-way FTL and LTL Vietnam–China','Transloading at the border','GPS trip tracking'],['越中双向整车与零担','口岸换装','GPS 全程跟踪'],['越中雙向整車與零擔','口岸換裝','GPS 全程追蹤']],
+  f:['Linh kiện · Nông sản · Hàng tiêu dùng nhanh','Components · Produce · FMCG','零部件 · 农产品 · 快消品','零組件 · 農產品 · 快消品']},
+ {k:'box',m:'OOG',term:'Project Cargo · OOG / Break Bulk',n:['Hàng dự án & siêu trường siêu trọng','Project & oversized cargo','项目及超限货物','專案及超限貨物'],
+  d:['Khảo sát tuyến, phương án nâng hạ, flat rack, open top và tàu hàng rời cho máy móc, thiết bị nhà máy, kèm chằng buộc (lashing) và giấy phép quá khổ quá tải.','Route surveys, lifting plans, flat rack, open top and break bulk for machinery and plant equipment, with lashing and oversize permits.','路线勘察、吊装方案，框架箱、开顶箱及散杂货船运输机械和工厂设备，含绑扎加固与超限许可。','路線勘察、吊裝方案，平板櫃、開頂櫃及散雜貨船運輸機械和工廠設備，含綁紮固定與超限許可。'],
+  s:[['Khảo sát tuyến và bản vẽ xếp hàng','Lashing & securing chuyên dụng','Giấy phép lưu hành xe quá khổ'],['Route survey and stowage drawings','Specialised lashing and securing','Oversize road permits'],['路线勘察与积载图','专业绑扎加固','超限运输许可'],['路線勘察與積載圖','專業綁紮固定','超限運輸許可']],
+  f:['Máy móc · Thiết bị điện · Kết cấu thép','Machinery · Power equipment · Steel structures','机械 · 电力设备 · 钢结构','機械 · 電力設備 · 鋼結構']},
+ {k:'warn',m:'FCL20',dg:1,term:'Dangerous Goods · IMDG / IATA',n:['Hàng nguy hiểm (DG)','Dangerous goods (DG)','危险品运输','危險品運輸'],
+  d:['Tư vấn phân loại, đóng gói UN, nhãn và tờ khai DGD cho hàng nguy hiểm nhóm 2–9, tuân thủ IMDG Code và IATA DGR.','Classification, UN packaging, labelling and DGD for classes 2–9, compliant with the IMDG Code and IATA DGR.','2–9 类危险品的分类、UN 包装、标签及危险品申报单，符合 IMDG 规则与 IATA DGR。','2–9 類危險品的分類、UN 包裝、標籤及危險品申報單，符合 IMDG 規則與 IATA DGR。'],
+  s:[['Kiểm tra MSDS và phân loại UN','Đóng gói, dán nhãn đúng chuẩn','Xin chấp thuận DG từ hãng tàu'],['MSDS review and UN classification','Compliant packing and labelling','Carrier DG approval'],['MSDS 审核与 UN 分类','合规包装与标签','船公司危险品审批'],['MSDS 審核與 UN 分類','合規包裝與標籤','船公司危險品核准']],
+  f:['Hóa chất · Pin · Sơn · Mỹ phẩm','Chemicals · Batteries · Paint · Cosmetics','化工 · 电池 · 油漆 · 化妆品','化工 · 電池 · 油漆 · 化妝品']}];
+const INCO=[['EXW','BB-BB',0,['Tại kho người bán, khi hàng sẵn sàng để lấy.','At the seller’s premises, once goods are made available.','卖方处所，货物备妥待提时。','賣方處所，貨物備妥待提時。']],
+ ['FCA','SB-BB',0,['Khi giao cho người chuyên chở do người mua chỉ định.','On handover to the buyer’s nominated carrier.','交给买方指定承运人时。','交給買方指定運送人時。']],
+ ['FAS','SB-BB',1,['Khi hàng đặt dọc mạn tàu tại cảng bốc.','When goods are alongside the vessel at the loading port.','货物置于装运港船边时。','貨物置於裝運港船邊時。']],
+ ['FOB','SB-BB',1,['Khi hàng đã xếp lên tàu tại cảng bốc.','When goods are on board at the loading port.','货物在装运港装上船时。','貨物在裝運港裝上船時。']],
+ ['CFR','SS-BB',1,['Khi hàng lên tàu ở cảng bốc; người bán trả cước tới cảng đến.','On board at the loading port; seller pays freight to the destination port.','装运港装船时；卖方支付至目的港运费。','裝運港裝船時；賣方支付至目的港運費。']],
+ ['CIF','SSSBB',1,['Như CFR, người bán mua thêm bảo hiểm tối thiểu (ICC C).','As CFR, and the seller buys minimum cover (ICC C).','同 CFR，卖方另投保最低险别 (ICC C)。','同 CFR，賣方另投保最低險別 (ICC C)。']],
+ ['CPT','SS-BB',0,['Khi giao cho người chuyên chở đầu tiên; người bán trả cước tới nơi đến.','On handover to the first carrier; seller pays carriage to destination.','交给第一承运人时；卖方支付至目的地运费。','交給第一運送人時；賣方支付至目的地運費。']],
+ ['CIP','SSSBB',0,['Như CPT, người bán mua bảo hiểm mức cao (ICC A).','As CPT, and the seller buys all-risks cover (ICC A).','同 CPT，卖方投保一切险 (ICC A)。','同 CPT，賣方投保全險 (ICC A)。']],
+ ['DAP','SS-BS',0,['Tại nơi đến, trên phương tiện vận tải, sẵn sàng để dỡ.','At destination, on the arriving vehicle, ready for unloading.','目的地运输工具上，待卸货时。','目的地運輸工具上，待卸貨時。']],
+ ['DPU','SS-BS',0,['Tại nơi đến, sau khi người bán đã dỡ hàng.','At destination, once the seller has unloaded.','目的地，卖方卸货完成后。','目的地，賣方卸貨完成後。']],
+ ['DDP','SS-SS',0,['Tại nơi đến; người bán chịu cả thuế và thông quan nhập khẩu.','At destination; the seller also bears import duties and clearance.','目的地；卖方还承担进口关税与清关。','目的地；賣方還承擔進口關稅與報關。']]];
+
+/* ---------- static text + selects ---------- */
+function applyText(){
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=t(e.dataset.i)});
+  document.documentElement.lang=LANG;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));
+  const keepPol=$('qbPol').value,keepQPol=$('qPol').value,keepMode=$('qMode').value,keepInco=$('qInco').value;
+  const polOpts=ORIG.map(([c,u])=>`<option value="${u}">${pick(PN[c])} · ${u}</option>`).join('');
+  $('qbPol').innerHTML=polOpts;$('qPol').innerHTML=polOpts;
+  if(keepPol)$('qbPol').value=keepPol;if(keepQPol)$('qPol').value=keepQPol;
+  $('qMode').innerHTML=MODES.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');if(keepMode)$('qMode').value=keepMode;
+  $('qInco').innerHTML=INCO.map(r=>`<option>${r[0]}</option>`).join('');$('qInco').value=keepInco||'FOB';
+  $('podList').innerHTML=DEST.map(d=>`<option value="${PN[d.c][1]} (${d.u})">${pick(PN[d.c])}</option>`).join('');
+  $('fOff').innerHTML=[['nw_hq','addr_hq'],['HN','addr_hn'],['HCM','addr_hcm']].map(([k,a])=>`<li><b style="color:#fff">${k==='nw_hq'?t('nw_hq'):k==='HN'?pick(PN.HAN):pick(['TP. Hồ Chí Minh','Ho Chi Minh City','胡志明市','胡志明市'])}</b><br>${t(a)}</li>`).join('');
+}
+function setLang(l){LANG=l;try{localStorage.setItem('sr-lang',l)}catch(e){}renderAll()}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+
+/* ---------- hero quick bar ---------- */
+let qbMode='FCL40';
+function renderQB(){$('qbModes').innerHTML=QB.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===qbMode}">${pick(l)}</button>`).join('')}
+$('qbModes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;qbMode=b.dataset.v;renderQB()});
+$('qbGo').addEventListener('click',()=>goQuote({mode:qbMode,pol:$('qbPol').value,pod:$('qbPod').value}));
+function goQuote(o){if(o.mode)$('qMode').value=o.mode;if(o.pol)$('qPol').value=o.pol;if(o.pod!==undefined)$('qPod').value=o.pod;if(o.dg!==undefined)$('qDg').checked=!!o.dg;setStep(1);
+  $('quote').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('qPod').focus({preventScroll:true}),700)}
+
+/* ---------- ticker ---------- */
+function renderTicker(){const eq=["40'HC","20'GP","40'GP"];const now=new Date();let items=[];
+  DEST.slice(0,10).forEach((d,i)=>{const o=i%2?'CLI':'HPH';const dt=new Date(now.getTime()+(i%6+1)*864e5);
+    const tight=i%3===1;items.push(`<span><b>${o} → ${d.c}</b> · ${pick(PN[d.c])} · ETD ${String(dt.getDate()).padStart(2,'0')}/${String(dt.getMonth()+1).padStart(2,'0')} · ${eq[i%3]} · <span class="st${tight?' tight':''}">● ${t(tight?'tick_tight':'tick_open')}</span></span>`)});
+  $('tick').innerHTML=items.join('')+items.join('')}
+
+/* ---------- services ---------- */
+let svcI=0;
+function renderSvc(){
+  $('svcList').innerHTML=SV.map((s,i)=>`<button type="button" class="svc-btn" role="tab" aria-selected="${i===svcI}" data-i2="${i}"><span class="ib">${svg(s.k)}</span><span><b>${pick(s.n)}</b><small>${s.term}</small></span><span class="arr">${svg('arr')}</span></button>`).join('');
+  const s=SV[svcI];
+  $('svcPanel').innerHTML=`<div class="big">${svg(s.k,'x')}</div><div class="term">${s.term}</div><h3>${pick(s.n)}</h3><p class="d">${pick(s.d)}</p>
+   <ul class="scope">${pick(s.s).map(x=>`<li>${svg('check')}<span>${x}</span></li>`).join('')}</ul>
+   <div class="fit"><b>${t('sv_fit')}</b><span>${pick(s.f)}</span></div>
+   <button type="button" class="btn btn-red" id="svcCta">${t('sv_cta')} ${svg('arr')}</button>`;
+  $('svcCta').onclick=()=>goQuote({mode:s.m,dg:s.dg})}
+$('svcList').addEventListener('click',e=>{const b=e.target.closest('.svc-btn');if(!b)return;svcI=+b.dataset.i2;renderSvc()});
+$('svcList').addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();svcI=(svcI+(e.key==='ArrowDown'?1:SV.length-1))%SV.length;renderSvc();$('svcList').children[svcI].focus()});
+
+/* ---------- lanes ---------- */
+let laneO='hph',laneR='all';const MAXD=40;
+function renderLanes(){
+  $('laneO').innerHTML=[['hph','HPH'],['cli','CLI']].map(([k,c])=>`<button type="button" data-o="${k}" aria-pressed="${k===laneO}">${pick(PN[c])}<code>${c==='HPH'?'VNHPH':'VNCLI'}</code></button>`).join('');
+  $('laneR').innerHTML=['all','cn','nea','sea','us','eu'].map(r=>`<button type="button" data-r="${r}" aria-pressed="${r===laneR}">${t('r_'+r)}</button>`).join('');
+  const rows=DEST.filter(d=>laneR==='all'||d.r===laneR);
+  const head=`<div class="lrow head"><span>${t('ln_dest')}</span><div class="axis">${[0,10,20,30,40].map(v=>`<span style="left:${v/MAXD*100}%">${v}</span>`).join('')}</div><span>${t('ln_tt')}</span><span>${t('ln_freq')}</span><span>${t('ln_svc')}</span></div>`;
+  $('laneChart').innerHTML=head+rows.map(d=>{const [a,b,f,ty]=d[laneO];
+    return `<div class="lrow"><div class="lname"><b>${pick(PN[d.c])}</b><code>${d.u}</code></div><div class="track" title="${a}–${b}"><i class="${b<=5?'fast':''}" style="left:${a/MAXD*100}%;width:${Math.max(1.5,(b-a)/MAXD*100)}%"></i></div><div class="ltt">${a}–${b}<small>${t('ln_days')}</small></div><div class="lfq">${f} ${t('ln_wk')}</div><span class="ltag ${ty}">${t(ty==='d'?'ln_d':'ln_t')}</span></div>`}).join('')}
+$('laneO').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;laneO=b.dataset.o;renderLanes()});
+$('laneR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;laneR=b.dataset.r;renderLanes()});
+
+/* ---------- tools ---------- */
+let tool='cbm';
+function renderTabs(){document.querySelectorAll('#toolTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===tool)));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==tool)}
+$('toolTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.tab;renderTabs()});
+const num=id=>Math.max(0,parseFloat($(id).value)||0);
+function renderCbm(){
+  const cbm=num('cL')*num('cW')*num('cH')/1e6*num('cQ'),kg=num('cK')*num('cQ'),wm=Math.max(cbm,kg/1000);
+  const caps=[["20'GP",28,26000],["40'GP",58,26500],["40'HC",68,26500]];
+  let rec;if(cbm<15&&kg<10000)rec=`${t('c_lcl')} · ${fmt(wm,2)} W/M`;else{const f=caps.find(c=>cbm<=c[1]&&kg<=c[2]);rec=f?`1 × ${f[0]}`:`${Math.ceil(Math.max(cbm/68,kg/26500))} × 40'HC`}
+  $('cbmOut').innerHTML=`<div class="kpis"><div class="kpi hl"><span>${t('c_cbm')}</span><b>${fmt(cbm,2)}<small>CBM</small></b></div><div class="kpi"><span>${t('c_tw')}</span><b>${fmt(kg)}<small>kg</small></b></div><div class="kpi"><span>${t('c_rt')}</span><b>${fmt(wm,2)}<small>W/M</small></b></div></div>
+   <div class="rec"><span>${t('c_rec')}</span><b>${rec}</b></div>
+   <div class="legend"><span><i></i>${t('c_vol')}</span><span><i class="w"></i>${t('c_wt')}</span></div>
+   <div class="fills">${caps.map(([n,v,p])=>{const pv=cbm/v*100,pw=kg/p*100;return `<div class="fill"><code>${n}</code><div class="bars"><div class="bar"><i class="${pv>100?'over':''}" style="width:${Math.min(100,pv)}%"></i></div><div class="bar w"><i class="${pw>100?'over':''}" style="width:${Math.min(100,pw)}%"></i></div></div><span class="pct">${fmt(pv)}% · ${fmt(pw)}%</span></div>`}).join('')}</div>`}
+function renderAir(){
+  const vol=num('aL')*num('aW')*num('aH')*num('aQ')/6000,gross=num('aK')*num('aQ'),ch=Math.max(vol,gross),mx=Math.max(ch,1),byVol=vol>gross;
+  $('airOut').innerHTML=`<div class="kpis"><div class="kpi"><span>${t('a_gross')}</span><b>${fmt(gross,1)}<small>kg</small></b></div><div class="kpi"><span>${t('a_vol')}</span><b>${fmt(vol,1)}<small>kg</small></b></div><div class="kpi hl"><span>${t('a_ch')}</span><b>${fmt(Math.ceil(ch*2)/2,1)}<small>kg</small></b></div></div>
+   <div class="rec"><b>${t(byVol?'a_byvol':'a_bygross')}</b></div>
+   <div class="cmp"><div><span>${t('a_gross')}</span><div class="bar"><i class="${!byVol?'win':''}" style="width:${gross/mx*100}%"></i></div><b>${fmt(gross)} kg</b></div><div><span>${t('a_vol')}</span><div class="bar"><i class="${byVol?'win':''}" style="width:${vol/mx*100}%"></i></div><b>${fmt(vol)} kg</b></div></div>`}
+['cL','cW','cH','cQ','cK'].forEach(i=>$(i).addEventListener('input',renderCbm));['aL','aW','aH','aQ','aK'].forEach(i=>$(i).addEventListener('input',renderAir));
+let incoSel='FOB';
+function renderInco(){
+  const cell=c=>c==='S'?`<span class="ch s">${t('i_s')}</span>`:c==='B'?`<span class="ch b">${t('i_b')}</span>`:'<span class="dash">—</span>';
+  $('incoT').innerHTML=`<thead><tr><th>${t('i_term')}</th><th>${t('i_exp')}</th><th>${t('i_main')}</th><th>${t('i_ins')}</th><th>${t('i_imp')}</th><th>${t('i_del')}</th></tr></thead><tbody>${INCO.map(([k,m,sea])=>`<tr data-k="${k}" class="${k===incoSel?'on':''}" tabindex="0"><td>${k}${sea?`<small>${t('i_sea')}</small>`:''}</td>${[...m].map(cell).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  const r=INCO.find(x=>x[0]===incoSel);$('incoNote').innerHTML=`<b>${r[0]}</b><span><span style="opacity:.7">${t('i_risk')}:</span> ${pick(r[3])}</span>`}
+$('incoT').addEventListener('click',e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;incoSel=tr.dataset.k;renderInco()});
+$('incoT').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const tr=e.target.closest('tr[data-k]');if(!tr)return;e.preventDefault();incoSel=tr.dataset.k;renderInco();$('incoT').querySelector(`tr[data-k="${incoSel}"]`).focus()});
+const EV=[['Nhận booking','Booking confirmed','订舱确认','訂艙確認',-6,'09:15','Hà Nội'],['Đóng hàng & hạ bãi','Stuffed & gated in','装箱进港','裝櫃進港',-4,'16:40','Tan Vu, Hai Phong'],['Thông quan xuất khẩu','Export customs cleared','出口清关完成','出口報關完成',-3,'10:05','VNACCS · Green'],['Tàu rời cảng','Vessel departed','船舶离港','船舶離港',-2,'22:30','VNHPH'],['Đến cảng đích','Arrived at POD','抵达目的港','抵達目的港',3,'06:00','CNSHA'],['Giao hàng','Delivered','已派送','已配送',5,'—','Consignee']];
+function renderTrack(){
+  const no=($('tNo').value||'SRHPH2412051').trim().toUpperCase(),now=new Date(),d=o=>{const x=new Date(now.getTime()+o*864e5);return `${String(x.getDate()).padStart(2,'0')}/${String(x.getMonth()+1).padStart(2,'0')}`};
+  $('trackOut').innerHTML=`<div class="tcard"><div class="tsum"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px"><b style="font:700 14px var(--mono)">${no.replace(/</g,'&lt;')}</b><span class="sample">${t('t_sample')}</span></div>
+   <div class="troute"><div><b>HPH</b><span>${pick(PN.HPH)}</span></div><div><b>SHA</b><span>${pick(PN.SHA)}</span></div></div>
+   <div class="tprog"><i style="width:45%"></i><svg viewBox="0 0 24 24" style="left:45%">${IC.ship}</svg></div>
+   <div class="tmeta"><div><span>${t('t_vessel')}</span><b>SAMPLE STAR · 248N</b></div><div><span>${t('t_cntr')}</span><b>SRNU 000123-4 · 40'HC</b></div><div><span>${t('t_etd')}</span><b>${d(-2)}</b></div><div><span>${t('t_eta')}</span><b>${d(3)}</b></div></div></div>
+   <ol class="tline">${EV.map((e,i)=>`<li class="${i<3?'done':i===3?'now':''}"><span class="dot"></span><div><b>${pick(e.slice(0,4))}</b><small>${e[6]}</small></div><time>${d(e[4])} ${e[5]}</time></li>`).join('')}</ol></div>`}
+$('trackF').addEventListener('submit',e=>{e.preventDefault();renderTrack()});
+
+/* ---------- offices ---------- */
+function clock(tz){const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false,weekday:'short'}).formatToParts(new Date());const g=k=>p.find(x=>x.type===k).value;const h=(+g('hour'))%24,m=+g('minute'),w=g('weekday');const mins=h*60+m;return{txt:`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`,open:w!=='Sun'&&mins>=480&&mins<1050}}
+function renderOffices(){
+  const O=[['nw_hq',['Trung Quốc','China','中国','中國'],'addr_hq','Asia/Shanghai','GMT+8'],['nw_vn',PN.HAN,'addr_hn','Asia/Ho_Chi_Minh','GMT+7'],['nw_vn',['TP. Hồ Chí Minh','Ho Chi Minh City','胡志明市','胡志明市'],'addr_hcm','Asia/Ho_Chi_Minh','GMT+7']];
+  $('offices').innerHTML=O.map(([k,c,a,tz,g])=>{const ck=clock(tz);return `<div class="off"><span class="k">${t(k)}</span><h3>${pick(c)}</h3><p>${t(a)}</p><div class="clock"><span><b>${ck.txt}</b> ${g}</span><span class="pill ${ck.open?'open':''}">${t(ck.open?'nw_open':'nw_closed')}</span></div></div>`}).join('')+
+   `<div class="off agent"><span class="k">${t('nw_ag')}</span><div class="big">50<i>+</i></div><h3>${t('nw_ctry')}</h3><p>${t('nw_agd')}</p></div>`}
+setInterval(renderOffices,30000);
+
+/* ---------- quote form ---------- */
+let step=1;
+function setStep(s){step=s;document.querySelectorAll('#qf fieldset').forEach(f=>f.hidden=+f.dataset.step!==s);
+  [...$('qSteps').children].forEach((li,i)=>{li.className=i+1===s?'on':i+1<s?'done':''});
+  $('qBack').hidden=s===1;$('qNext').hidden=s===3;$('qSend').hidden=s!==3}
+function validStep(s){let ok=true;$('qf').querySelector(`fieldset[data-step="${s}"]`).querySelectorAll('[required]').forEach(el=>{const lab=el.closest('label');let bad=!el.value.trim(),msg=t('f_req');
+  if(!bad&&el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)){bad=true;msg=t('f_mail')}
+  lab.classList.toggle('bad',bad);lab.dataset.err=msg;if(bad&&ok){el.focus();ok=false}});return ok}
+$('qf').addEventListener('input',e=>{const l=e.target.closest('label');if(l)l.classList.remove('bad')});
+$('qNext').addEventListener('click',()=>{if(validStep(step))setStep(step+1)});
+$('qBack').addEventListener('click',()=>setStep(step-1));
+$('qf').addEventListener('submit',e=>{e.preventDefault();if(!validStep(3))return;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const ref='SR-RFQ-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(100+Math.random()*900);
+  const mode=MODES.find(m=>m[0]===$('qMode').value)[1];
+  modal(`<div class="okic">${svg('check')}</div><h3>${t('ok_t')}</h3><p>${t('ok_b')}</p>
+   <dl><dt>${t('ok_ref')}</dt><dd style="font-family:var(--mono)">${ref}</dd><dt>${t('ok_route')}</dt><dd>${esc($('qPol').value)} → ${esc($('qPod').value)}</dd><dt>${t('ok_mode')}</dt><dd>${mode} · ${$('qInco').value}</dd><dt>${t('ok_cargo')}</dt><dd>${esc($('qGoods').value)} · ${fmt(num('qKg'))} kg${$('qCbm').value?' · '+fmt(num('qCbm'),1)+' CBM':''}${$('qDg').checked?' · DG':''}</dd></dl>
+   <p class="fine">${t('ok_mock')}</p><button class="btn btn-navy" type="button" data-close>${t('close')}</button>`);
+  $('qf').reset();applyText();setStep(1);setReady()});
+function setReady(){const d=new Date(Date.now()+7*864e5);$('qReady').value=d.toISOString().slice(0,10)}
+
+/* ---------- modal, copy, fab, nav ---------- */
+function modal(h){$('mbox').innerHTML=h;$('modal').hidden=false;const c=$('mbox').querySelector('[data-close]');c.onclick=()=>$('modal').hidden=true;c.focus()}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').hidden=true;$('fabPanel').hidden=true;$('fabBtn').setAttribute('aria-expanded','false')}});
+$('copyMail').addEventListener('click',async()=>{const lab=$('copyMail').querySelector('span');try{await navigator.clipboard.writeText($('mailTxt').textContent);lab.textContent=t('copied')}catch(_){const r=document.createRange();r.selectNodeContents($('mailTxt'));getSelection().removeAllRanges();getSelection().addRange(r);lab.textContent=t('selected')}setTimeout(()=>lab.textContent=t('copy'),2200)});
+$('fabBtn').addEventListener('click',()=>{const p=$('fabPanel');p.hidden=!p.hidden;$('fabBtn').setAttribute('aria-expanded',String(!p.hidden))});
+$('burger').addEventListener('click',()=>{const o=$('nav').classList.toggle('open');$('burger').setAttribute('aria-expanded',String(o))});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';$('hdr').classList.toggle('scrolled',h.scrollTop>40)},{passive:true});
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll('nav.main a').forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+en.target.id)))}),{rootMargin:'-45% 0px -50% 0px'});
+['about','services','lanes','tools','network','quote'].forEach(id=>spy.observe($(id)));
+
+/* ---------- counters (final value at rest, count up once on view) ---------- */
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cio.unobserve(en.target);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const el=en.target,to=+el.dataset.to,t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1600);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll('.cnt').forEach(c=>cio.observe(c));
+
+/* ---------- hero lane map (canvas) ---------- */
+const LAND=[
+ [[95,46],[120,46],[123,41],[121.5,39.2],[118.5,39],[119,37.3],[122.5,37.3],[120.2,35.3],[121.8,31.8],[121.3,30.6],[122,29.5],[120.5,27.5],[119.5,26],[117,23.6],[114.3,22.3],[111,21.5],[109.7,21.6],[108,21.5],[106.7,20.6],[105.8,19],[106.6,17.5],[108.5,15.3],[109.3,12.5],[109,11.2],[107,10.4],[105.1,8.6],[104.8,10.3],[103,10.6],[102,12.4],[100.9,13.4],[100,12.6],[99.2,10],[100.4,7],[101.3,6.8],[103.4,4],[104.2,1.5],[103.4,1.3],[101,2.8],[100.3,5.4],[98.3,7.9],[98.6,10],[97.7,16.5],[95,16]],
+ [[120.1,23],[121,25.2],[121.9,25],[121.2,22],[120.7,21.9]],[[108.6,19.2],[110.2,20.1],[111,19.6],[109.6,18.2]],
+ [[124.6,40],[126.4,37.8],[126.4,34.8],[127.5,34.6],[129.4,35.4],[129.4,37.1],[128.4,38.6],[129.8,40.9],[130.6,42.4],[127.5,41.8]],
+ [[129.8,33.2],[130.2,31.2],[131.4,31.4],[132,33.8],[135,33.6],[136.8,34.4],[139.8,34.9],[140.9,36],[141.6,38.4],[142,40],[141.3,41.4],[140,40.6],[139.7,38.3],[137.2,37],[136,35.7],[133,35.5],[131,34.4]],
+ [[140,41.6],[141.6,45.4],[145.6,43.3],[143.3,42],[141.1,41.8]],
+ [[120.5,18.5],[122.2,18.5],[122.1,16.4],[124.2,13],[121.6,13.6],[120.6,14.4],[119.8,16.2]],[[122,7.2],[123.2,8.6],[126.5,9.6],[126.2,6.3],[124.4,6],[122.1,6.9]],
+ [[109,1.8],[111,2.8],[115.5,5],[117.2,7],[119.2,5],[117.6,1],[116.3,-3.5],[114,-3.6],[110.2,-3],[109.2,-1]],
+ [[95.2,5.6],[97.8,4.3],[100.5,1.5],[104,-2],[106,-5.8],[104.5,-5.9],[101,-3],[98,0.5],[95.3,3]],[[105.5,-6.2],[110,-6.5],[114.5,-7.6],[110,-8],[106,-7.5]]];
+const LL={HPH:[106.69,20.86],CLI:[106.79,10.76],HAN:[105.85,21.03],NNG:[108.37,22.82],SHA:[121.8,31.2],NGB:[121.85,29.9],TAO:[120.3,36.07],SHK:[113.9,22.48],NSA:[113.6,22.75],KHH:[120.28,22.6],PUS:[129.04,35.1],YOK:[139.64,35.44],SIN:[103.82,1.27],LCH:[100.88,13.08],LAX:[150,26],EU:[89,3]};
+const RT=[['HPH','SHA',.2],['HPH','NGB',.14],['HPH','TAO',.24],['HPH','SHK',-.25],['HPH','PUS',.2],['HPH','YOK',.16],['CLI','NSA',-.18],['CLI','KHH',-.14],['CLI','SIN',.22],['CLI','LCH',.3],['CLI','LAX',-.1],['CLI','EU',.18],['HAN','NNG',.2,1]];
+const DOTS=['HAN','NNG','NGB','NSA'];
+const LBL={HPH:[-11,14,'right',1],CLI:[9,4,'left',1],SHA:[9,-2,'left',0],TAO:[9,-2,'left',0],SHK:[2,20,'center',0],KHH:[9,10,'left',0],PUS:[9,-2,'left',0],YOK:[-8,16,'right',0],SIN:[9,4,'left',0],LCH:[-9,0,'right',0]};
+const M={lon0:92,lon1:146,lat0:-6,lat1:46};
+const cv=$('map'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,base=null,running=true;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=([lon,lat])=>[(lon-M.lon0)/(M.lon1-M.lon0)*W,(M.lat1-lat)/(M.lat1-M.lat0)*H];
+function inPoly(x,y,p){let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function build(){const r=cv.getBoundingClientRect();if(!r.width)return;DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const b=base.getContext('2d');b.scale(DPR,DPR);
+  const st=Math.max(6.5,W/72);b.fillStyle='rgba(197,210,228,.34)';
+  for(let y=st/2;y<H;y+=st)for(let x=st/2;x<W;x+=st){const lon=M.lon0+x/W*(M.lon1-M.lon0),lat=M.lat1-y/H*(M.lat1-M.lat0);if(LAND.some(p=>inPoly(lon,lat,p))){b.beginPath();b.arc(x,y,st*.19,0,6.3);b.fill()}}
+  draw(performance.now())}
+function curve(a,b,c){const p0=P(LL[a]),p2=P(LL[b]),mx=(p0[0]+p2[0])/2,my=(p0[1]+p2[1])/2,dx=p2[0]-p0[0],dy=p2[1]-p0[1];return[p0,[mx-dy*c,my+dx*c],p2]}
+const qp=([a,b,c],u)=>[(1-u)*(1-u)*a[0]+2*(1-u)*u*b[0]+u*u*c[0],(1-u)*(1-u)*a[1]+2*(1-u)*u*b[1]+u*u*c[1]];
+function draw(ts){if(!base)return;const T=RM?0:ts;cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);cx.drawImage(base,0,0,W,H);
+  RT.forEach(([a,b,c,truck],i)=>{const q=curve(a,b,c);cx.beginPath();cx.moveTo(...q[0]);cx.quadraticCurveTo(...q[1],...q[2]);
+    cx.lineWidth=1.2;cx.strokeStyle=truck?'rgba(255,255,255,.25)':'rgba(255,77,109,.22)';cx.setLineDash([]);cx.stroke();
+    cx.setLineDash(truck?[2,4]:[5,7]);cx.lineDashOffset=-T/45;cx.strokeStyle=truck?'rgba(255,255,255,.85)':'rgba(255,77,109,.85)';cx.stroke();cx.setLineDash([]);
+    const u=RM?.55:((T/(7000+i*600))+i*.137)%1,pt=qp(q,u);cx.beginPath();cx.fillStyle='rgba(255,255,255,.18)';cx.arc(pt[0],pt[1],6,0,6.3);cx.fill();cx.beginPath();cx.fillStyle='#fff';cx.arc(pt[0],pt[1],2.4,0,6.3);cx.fill()});
+  DOTS.forEach(k=>{const[x,y]=P(LL[k]);cx.beginPath();cx.fillStyle='rgba(255,255,255,.7)';cx.arc(x,y,2.4,0,6.3);cx.fill()});
+  Object.keys(LBL).forEach(k=>{const[x,y]=P(LL[k]),o=LBL[k][3];
+    if(o){const pr=RM?0:(T/1600)%1;cx.beginPath();cx.strokeStyle=`rgba(255,77,109,${.7*(1-pr)})`;cx.lineWidth=1.5;cx.arc(x,y,6+pr*14,0,6.3);cx.stroke();cx.beginPath();cx.fillStyle='#FF4D6D';cx.arc(x,y,5.5,0,6.3);cx.fill();cx.beginPath();cx.fillStyle='#fff';cx.arc(x,y,2,0,6.3);cx.fill()}
+    else{cx.beginPath();cx.fillStyle='#fff';cx.arc(x,y,3,0,6.3);cx.fill()}
+    const[dx,dy,al]=LBL[k];cx.textAlign=al;cx.fillStyle=o?'#fff':'rgba(226,234,245,.95)';cx.font=`700 ${o?12:10.5}px "JetBrains Mono",monospace`;cx.fillText(k,x+dx,y+dy);
+    cx.font=`500 ${o?11.5:10}px "Be Vietnam Pro",sans-serif`;cx.fillStyle='rgba(197,210,228,.85)';cx.fillText(pick(PN[k]),x+dx,y+dy+(o?14:12))});
+  cx.font='700 11px "JetBrains Mono",monospace';cx.fillStyle='#fff';cx.textAlign='right';cx.fillText('USA →',W-10,P(LL.LAX)[1]-8);cx.textAlign='left';cx.fillText('← EU',10,P(LL.EU)[1]-10)}
+function loop(ts){if(running)draw(ts);requestAnimationFrame(loop)}
+new ResizeObserver(build).observe(cv);
+new IntersectionObserver(es=>{running=es[0].isIntersecting}).observe(cv);
+if(!RM)requestAnimationFrame(loop);
+if(document.fonts)document.fonts.ready.then(()=>draw(performance.now()));
+
+/* ---------- boot ---------- */
+function renderAll(){applyText();renderQB();renderTicker();renderSvc();renderLanes();renderTabs();renderCbm();renderAir();renderInco();renderTrack();renderOffices();draw(performance.now())}
+setReady();renderAll();
+</script>
